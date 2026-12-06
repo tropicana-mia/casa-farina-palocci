@@ -49,17 +49,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .flap{transform-origin:50% 0;transition:transform .7s}
 .open .flap{transform:scaleY(-1)}
 .letter{transition:transform .8s .3s}
-.open .letter{transform:translateY(-55%)}
+.open .letter{transform:translateY(-55%);opacity:0;transition:transform .8s .3s,opacity .3s .2s}
 #intro h1{font-size:clamp(36px,10vw,58px);color:var(--cream);-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--ink)}
+.boosta{display:block;font-size:1.9em;line-height:1;color:var(--mustard);letter-spacing:.02em;transform:rotate(-4deg);animation:tbeat2 1.2s ease-in-out infinite}
 #intro p{margin:.6em 0 1.4em;font-weight:700}
 .btns{display:flex;flex-direction:column;gap:14px;align-items:center}
 .big{min-height:52px;padding:12px 30px;border-radius:30px;border:3px solid var(--ink);background:var(--mustard);color:var(--ink);font-weight:900;font-size:18px;box-shadow:5px 5px 0 var(--ink)}
 .big:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .ghost{min-height:44px;padding:8px 22px;border-radius:30px;border:3px solid var(--ink);background:var(--cream);color:var(--ink);font-weight:900}
-#joke{min-height:1.6em;margin:0 auto 14px;max-width:320px;font-weight:900;color:var(--ink)}
-#joke:not(:empty){background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;position:relative;box-shadow:4px 4px 0 var(--ink);animation:pop .3s ease-out}
+#joke{position:absolute;z-index:6;left:50%;top:50%;width:min(300px,84vw);transform:translate(-50%,-50%);font-weight:900;font-size:17px;color:var(--ink);pointer-events:none}
+#joke:not(:empty){background:#fff;transform:translate(-50%,-50%);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;position:relative;box-shadow:4px 4px 0 var(--ink);animation:pop .3s ease-out}
 #joke:not(:empty)::after{content:"";position:absolute;left:50%;bottom:-13px;width:18px;height:18px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
-@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.6)}70%{transform:translate(-50%,-50%) scale(1.08)}}
 </style>
 <style>
 .spr{shape-rendering:crispEdges;display:inline-block;vertical-align:bottom;overflow:visible}
@@ -118,8 +119,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div id="manga" aria-hidden="true"><div class="rays"></div><div class="core"></div><div class="hand" id="mhand"></div><div class="txt" id="mtxt">SBAGLIATO!!</div></div>
 <div id="intro" role="dialog" aria-label="Busta d'invito">
   <div>
-    <div id="joke" role="status"></div>
     <div class="env" id="env" aria-hidden="true">
+<div id="joke" role="status"></div>
 <div class="invito" id="invito" aria-live="polite"><span class="inv1">Ale &amp; Marti si sposano!</span><span class="inv2">19 dicembre<br>ore 14:30</span></div>
       <svg viewBox="0 0 300 200">
         <rect x="6" y="6" width="288" height="188" rx="10" fill="#fbf1e3" stroke="#2b2140" stroke-width="4"/>
@@ -133,10 +134,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       </svg>
     </div>
     <div class="stage" aria-hidden="true"><span data-sprite="marti" data-scale="4" class="walk-wrap"></span><span data-sprite="heart" data-scale="4" class="float"></span><span data-sprite="ale" data-scale="4"></span></div>
-    <h1>C'è una busta per te!</h1>
+    <h1>C'è una <span class="boosta">BOOSTA</span> per te!</h1>
     <p>Marti e Ale hanno qualcosa da dirti.<br>Apri la busta?</p>
     <div class="btns">
-      <button class="big" id="open">Apri la busta 💌</button>
+      <button class="big" id="open">Apri la BOOSTA 💌</button>
       <button class="ghost" id="nope">No Maria, io esco!</button>
     </div>
   </div>
@@ -293,8 +294,8 @@ main{max-width:640px;margin:0 auto;padding:14px max(5vw,18px) 48px;display:grid;
 <style>
 .q{background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:14px;margin-top:12px}
 .q p{font-weight:900;margin:0 0 10px}
-.choice{display:flex;gap:10px;flex-wrap:wrap}
-.choice button{flex:1 1 30%;min-height:44px;border-radius:24px;border:3px solid var(--ink);background:#fff;font-weight:900}
+.choice{display:flex;gap:8px}
+.choice button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 4px;border-radius:22px;border:3px solid var(--ink);background:#fff;font-weight:900;font-size:clamp(13px,3.6vw,16px);line-height:1.1}
 .choice button.ok{background:var(--mint)}
 .choice button.no{background:var(--salmon);text-decoration:line-through}
 .ans{min-height:1.4em;margin-top:8px;font-size:15px}
@@ -390,7 +391,7 @@ function jingle(){
     [523,659,784,988].forEach(f=>tone(f,t0+4.5*beat,.9,'triangle',.06));
   }catch(e){}
 }
-function openEnv(){jingle();$('env').classList.add('open');$('invito').classList.add('show');setTimeout(()=>{$('intro').classList.add('gone');tune();},3200);}
+function openEnv(){$('joke').textContent='';jingle();$('env').classList.add('open');$('invito').classList.add('show');setTimeout(()=>{$('intro').classList.add('gone');tune();},3200);}
 $('open').addEventListener('click',openEnv);
 let tries=0;
 const jokes=['Troppo tardi: sei già in lista. 25 posti, uno è tuo.','Maria non c\'è. C\'è Marti, ed è peggio.','Va bene, esci… dalla busta! 💌'];
@@ -430,15 +431,15 @@ const SPR={
  marti:{pal:{h:'#3b2a22'},a:["....kkkk....", "...khhhhk...", "...khhhhk...", "....khhk....", "..kkhhhhkk..", ".khhhhhhhhk.", ".khsssssshk.", ".hkkksskkkh.", ".khssppsshk.", "..kssssssk..", "...krrrrk...", "..krrrrrrk..", ".kkrrrrrrkk.", ".krssssssrk.", ".krrssssrrk.", "..krrrrrrk..", "...ks..sk...", "..kk....kk.."],
    b:["....kssk....","...kk..kk..."]},
  martiNo:{pal:{h:'#3b2a22'},a:["....kkkk......","...khhhhk.....","...khhhhk.....","....khhk...k..","..kkhhhhkkksk.",".khhhhhhhhksk.",".khsssssshkssk",".hkkksskkkhssk",".khssppsshkksk","..kssssssk.ksk","...krrrrrksk..","..krrrrrrrk...",".ksrrrrrrk....",".ksrryrrrk....","..krrrrrrk....","...krrrrk.....","...ks..sk.....","..kk....kk...."]},
- ale:{pal:{h:'#5a3a2a',d:'#111111',w:'#1f5fd1'},a:["..kkkkkk..",".khhhhhhk.",".khhhhhhk.",".kssssssk.",".kssssssk.","kgkgssgkgk",".kssssssk.",".kshhhhsk.",".kssssssk.","..kssssk..","..kdwdwk..",".kdwdwdwk.","ksdwdwdwsk","ksdwdwdwsk","ksdwdwdwsk",".kdwdwdwk.",".kdwdwdwk.",".kdwk.kdk.",".kdwk.kdk.",".kdwk.kdk.",".kkkk.kkk.","kkkk..kkkk"],
+ ale:{pal:{h:'#5a3a2a',d:'#2a3550',v:'#6e6b3c',x:'#8f8b55',b:'#4a6a8a'},a:["..kkkkkk..", ".khhhhhhk.", "khhhhhhhhk", "khhhhhhhhk", "khsssssshk", "khbbkkbbhk", "khsssssshk", ".kshhhhsk.", ".kssssssk.", "..kssssk..", ".kvvkkvvk.", "kvvvkvvvvk", "kvvvkvvvvk", "ksvvkvvvsk", "ksvvkvvvsk", ".kvvkvvvk.", ".kvxkxvvk.", ".kddk.kdk.", ".kddk.kdk.", ".kddk.kdk.", ".kkkk.kkk.", "kkkk..kkkk"],
    b:["..kkkkkk..",".kkk..kkk."]},
  dito:{pal:{},a:[".....kk.....","....kssk....","....kssk....","....kssk....","....kssk....",".kkkksskkkk.","kssksssskssk","kssksssskssk","kssssssssssk","kssssssssssk",".kssssssssk.","..kssssssk..","..krrrrrrk..","..krrrrrrk..","..kkkkkkkk.."]},
  aleBow:{pal:{h:'#5a3a2a',d:'#111111',w:'#1f5fd1'},pad:4,bow:["..............", "..............", "..............", "..............", "..............", "..............", "..............", "..............", "..............", "...kkkkkkkk...", ".kkkddddddddk.", "khhkwwwwwwwwk.", "khskddddddddk.", "khskwwwwwwwwk.", "khgkddddddddk.", ".kk...kdwdwk..", "......kdwdwk..", "......kdwdwk..", "......kdkdwk..", "......kdkdwk..", "......kkkkkk..", ".....kkk.kkk.."]},
  martiKiss:{pal:{h:'#3b2a22'},a:["....kkkk............", "...khhhhk.....kk.kk.", "...khhhhk....kppkppk", "....khhk.....kpppppk", "..kkhhhhkk....kpppk.", ".khhhhhhhhk....kpk..", ".khsssssshk.....k...", ".hkkksskkkh.........", ".khsskpssskk........", "..ksssssssssk..k.k..", "...krrrrkssk..kpkpk.", "..krrrrrrk..k..kpk..", ".ksrrrrrrskkk...k...", ".ksrryrrrsk.........", "..krrrrrrk..........", "...krrrrk...........", "...ks..sk...........", "..kk....kk.........."]},
- aleHeart:{pal:{h:'#5a3a2a',d:'#111111',w:'#1f5fd1'},a:["...kkkkkk...", "..khhhhhhk..", "..khhhhhhk..", "..kssssssk..", "..kssssssk..", ".kgkgssgkgk.", "..kssssssk..", "..kshhhhsk..", "..kssssssk..", "...kssssk...", "...sswssk...", "..sppsppss..", "kksppppppskk", "kkssppppsskk", ".ksdsppswsk.", "..kdwssdwk..", "..kdwdwdwk..", "..kdwk.kdk..", "..kdwk.kdk..", "..kdwk.kdk..", "..kkkk.kkk..", ".kkkk..kkkk."]},
- aleBoom:{pal:{h:'#5a3a2a',d:'#111111',w:'#1f5fd1'},a:["...y....o...y...", ".y.oy..yo..oy...", "..yooyyoooyoy..o", "y.yooorrrooyy.y.", ".yyoorrrrroooy..", "..yoorrkrrooyy..", ".yyooorrrooy.yy.", "y..yoooyoooyy..y", "..y.yyoyyy.y....", "....y.kssky.....", ".....kdwdwk.....", "....kdwdwdwk....", "...ksdwdwdwsk...", "...ksdwdwdwsk...", "...ksdwdwdwsk...", "....kdwdwdwk....", "....kdwdwdwk....", "....kdwk.kdk....", "....kdwk.kdk....", "....kdwk.kdk....", "....kkkk.kkk....", "...kkkk..kkkk..."]},
- kiss:{pal:{h:'#3b2a22',d:'#111111',w:'#1f5fd1'},a:[".........kk.kk..........", "........kppkppk.........", "........kpppppkkkkk.....", ".........kpppkhhhhhk....", "..........kpkhhhhhhk....", "...........kkssssssk....", "....kkkk....kssssssk....", "...khhhhk..kgkgssgkgk...", "...khhhhk...kssssssk....", "....khhk....kshhhhsk....", "..kkhhhhkk..kssssssk....", ".khhhhhhhhk..kssssk.....", ".khsssssshk..kdwdwk.....", ".hkkksskkkh.kdwdwdwk....", ".khssppsshkksdwdwdwsk...", "..kssssssk.ksdwdwdwsk...", "...krrrrk..ksdwdwdwsk...", "..krrrrrrk..kdwdwdwk....", ".ksrrrrrrsk.kdwdwdwk....", ".ksrryrrrsk.kdwk.kdk....", "..krrrrrrk..kdwk.kdk....", "...krrrrk...kdwk.kdk....", "...ks..sk...kkkk.kkk....", "..kk....kk.............."]},
- chomp:{pal:{h:'#3b2a22',d:'#111111',w:'#1f5fd1'},a:["........kkkk..............", ".......khhhhk.............", ".......khhhhk.............", "........khhk..............", ".....kkkhhhhkkk...........", "....khhhhhhhhhhk..........", "...khhssssssssshk.........", "...hkkkkssskkkkkh.........", "...khsssssssssssk.........", "...kssssskkkkkkkkkk.......", "...ksssskzzkzzkzzkzkk.....", "...ksssskhhhhhhhhhhkssk...", "...ksssskgkgsskgkgskwk....", "...ksssskzzkzzkzzkzkdwk...", "....kssssskkkkkkkkkkdwsk..", ".....kssssssssksdwdwdwsk..", "......kkkkkkkkksdwdwdwsk..", "....krrrrrrk...kdwdwdwk...", "...krrrrrrrrk..kdwdwdwk...", "...krrrrrrrrk..kdwk.kdk...", "....krrrrrrk...kdwk.kdk...", ".....ks..sk....kdwk.kdk...", "....kk....kk...kkkk.kkk...", "..............kkkk..kkkk.."]},
+ aleHeart:{pal:{h:'#5a3a2a',d:'#2a3550',v:'#6e6b3c',x:'#8f8b55',b:'#4a6a8a'},a:["...kkkkkk...", "..khhhhhhk..", ".khhhhhhhhk.", ".khhhhhhhhk.", ".khsssssshk.", ".khbbkkbbhk.", ".khsssssshk.", "..kshhhhsk..", "..kssssssk..", "...kssssk...", "..ksskssvk..", ".ksppsppssk.", "kksppppppskk", "kkssppppsskk", ".ksvsppsvsk.", "..kvvssvvk..", "..kvxkxvvk..", "..kddk.kdk..", "..kddk.kdk..", "..kddk.kdk..", "..kkkk.kkk..", ".kkkk..kkkk."]},
+ aleBoom:{pal:{h:'#5a3a2a',d:'#2a3550',v:'#6e6b3c',x:'#8f8b55',b:'#4a6a8a'},a:["...y....o...y...", ".y.oy..yo..oy...", "..yooyyoooyoy..o", "y.yooorrrooyy.y.", ".yyoorrrrroooy..", "..yoorrkrrooyy..", ".yyooorrrooy.yy.", "y..yoooyoooyy..y", "..y.yyoyyy.y....", "....y.kssky.....", "....kvvkkvvk....", "...kvvvkvvvvk...", "...kvvvkvvvvk...", "...ksvvkvvvsk...", "...ksvvkvvvsk...", "....kvvkvvvk....", "....kvxkxvvk....", "....kddk.kdk....", "....kddk.kdk....", "....kddk.kdk....", "....kkkk.kkk....", "...kkkk..kkkk..."]},
+ kiss:{pal:{h:'#3b2a22',d:'#2a3550',v:'#6e6b3c',x:'#8f8b55',b:'#4a6a8a'},a:[".........kk.kk..........", "........kppkppk.........", "........kpppppkkkkk.....", ".........kpppkhhhhhk....", "..........kpkhhhhhhhk...", "...........khhhhhhhhk...", "....kkkk...khsssssshk...", "...khhhhk..khbbkkbbhk...", "...khhhhk..khsssssshk...", "....khhk....kshhhhsk....", "..kkhhhhkk..kssssssk....", ".khhhhhhhhk..kssssk.....", ".khsssssshk.kvvkkvvk....", ".hkkksskkkhkvvvkvvvvk...", ".khssppsshkkvvvkvvvvk...", "..kssssssk.ksvvkvvvsk...", "...krrrrk..ksvvkvvvsk...", "..krrrrrrk..kvvkvvvk....", ".ksrrrrrrsk.kvxkxvvk....", ".ksrryrrrsk.kddk.kdk....", "..krrrrrrk..kddk.kdk....", "...krrrrk...kddk.kdk....", "...ks..sk...kkkk.kkk....", "..kk....kk.............."]},
+ chomp:{pal:{h:'#3b2a22',d:'#2a3550',v:'#6e6b3c',x:'#8f8b55',b:'#4a6a8a'},a:["........kkkk..............", ".......khhhhk.............", ".......khhhhk.............", "........khhk..............", ".....kkkhhhhkkk...........", "....khhhhhhhhhhk..........", "...khhssssssssshk.........", "...hkkkkssskkkkkh.........", "...khsssssssssssk.........", "...kssssskkkkkkkkkk.......", "...ksssskzzkzzkzzkzkk.....", "...ksssskhhhhhhhhhhkssk...", "...ksssskgkgsskgkgskvvk...", "...ksssskzzkzzkzzkzkvvvk..", "....kssssskkkkkkkkkkvvvk..", ".....kssssssssksvvkvvvsk..", "......kkkkkkkkksvvkvvvsk..", "....krrrrrrk...kvvkvvvk...", "...krrrrrrrrk..kvxkxvvk...", "...krrrrrrrrk..kddk.kdk...", "....krrrrrrk...kddk.kdk...", ".....ks..sk....kddk.kdk...", "....kk....kk...kkkk.kkk...", "..............kkkk..kkkk.."]},
  heart:{pal:{},a:[".kk.kk.","kppkppk","kpppppk",".kpppk.","..kpk..","...k..."]}
 };
 function rects(rows,pal){let o='';rows.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=pal[ch]||PAL[ch];if(c&&ch!=='.')o+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;}));return o;}
@@ -480,7 +481,7 @@ const rc={};
 let ri=0,wi=0,mi=0;
 let score=0,done=0;
 function renderQuiz(){score=0;done=0;$('score').textContent='';
- $('qs').innerHTML=QS.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="choice"><button data-i="${i}" data-a="Marti">Marti (Sandra)</button><button data-i="${i}" data-a="Ale">Ale (Raimondo)</button><button data-i="${i}" data-a="Entrambi">Tutti e due</button></div><div class="ans" id="a${i}"></div></div>`).join('');}
+ $('qs').innerHTML=QS.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="choice"><button data-i="${i}" data-a="Marti">Marti</button><button data-i="${i}" data-a="Ale">Ale</button><button data-i="${i}" data-a="Entrambi">Tutti e due</button></div><div class="ans" id="a${i}"></div></div>`).join('');}
 let mT=0;
 function manga(good,who){const m=$('manga'),r=REACT[who][good?'ok':'no'],k=who+good;rc[k]=(rc[k]||0)+1;
   m.classList.toggle('good',!!good);$('mtxt').textContent=r[1][(rc[k]-1)%r[1].length];
