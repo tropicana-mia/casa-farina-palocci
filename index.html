@@ -323,6 +323,8 @@ form.send{display:grid;gap:10px;margin-top:14px}
 form.send input,form.send textarea{width:100%;font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff}
 form.send textarea{min-height:80px;resize:vertical}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:10px}
+.row.one,.hsform.one{grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none!important}
 #cstatus{min-height:1.3em;font-size:14px;font-weight:700}
 .demo{margin-top:10px;font-size:13px;opacity:.75}
 </style>
@@ -503,7 +505,7 @@ $('qs').addEventListener('click',e=>{
     const N=QS.length,pc=score/N;const msg=pc>=.8?'Siete praticamente di famiglia.':pc>=.5?'Promossi, ma state attenti a cena.':'Vi conoscono? Chiedete a Marti uno snack.';
     const who=pc>=.5?sprite(pc>=.8?'ale':'marti',5).replace('class="spr','class="spr jump'):sprite('martiNo',5).replace('class="spr','class="spr shake');
     $('score').innerHTML=`<div class="hiscore"><div class="px">GAME OVER · IL TUO PUNTEGGIO</div><div class="big">${score}/${N}</div><div class="msg">${msg}</div>${who}<form class="hsform" id="hsform"><input id="hsname" maxlength="30" placeholder="Il tuo nome" required aria-label="Il tuo nome"><input id="hscode" maxlength="10" placeholder="Codice" inputmode="numeric" required aria-label="Codice d'invito"><button type="submit">🏆 Salva in classifica</button></form><div id="hsmsg" role="status"></div></div>`;
-    $('hsname').value=get(LSN)||'';$('hscode').value=hashCode||get(LSC)||'';
+    $('hsname').value=get(LSN)||'';$('hscode').value=hashCode||get(LSC)||'';if($('hscode').value){$('hscode').hidden=true;$('hsform').classList.add('one');}
     $('hsform').addEventListener('submit',ev=>{ev.preventDefault();saveScore(score,N);});
     $('score').scrollIntoView({behavior:'smooth',block:'center'});
   }
@@ -515,6 +517,8 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const hashCode=(location.hash.match(/codice=(\w+)/)||[])[1];
 $('cname').value=get(LSN)||'';$('ccode').value=hashCode||get(LSC)||'';
+if(hashCode)set(LSC,hashCode);
+if($('ccode').value){$('ccode').hidden=true;$('ccode').parentNode.classList.add('one');}
 let live=!!API;
 const demoNote=()=>{$('demo').textContent=API?'Anteprima: qui la chat è in prova e i messaggi restano su questo dispositivo. Sul sito vero arrivano nel foglio Google.':'Modalità prova: i messaggi restano solo su questo telefono finché non colleghiamo il foglio Google.';};
 if(!live)demoNote();
