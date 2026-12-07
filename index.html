@@ -63,10 +63,18 @@ html{overflow-x:hidden}html,body{overflow-x:clip;max-width:100%}body{overscroll-
  .tvimg{margin-left:auto;margin-right:auto}
 }
 /* No Maria, io esco! */
-#ioesco{position:fixed;left:50%;bottom:0;width:min(78vw,380px);z-index:60;transform:translate(-50%,105%);pointer-events:none;filter:drop-shadow(6px 6px 0 rgba(43,33,64,.8))}
-#ioesco.show{animation:ioesco 2.6s cubic-bezier(.2,1.3,.4,1) forwards}
-@keyframes ioesco{0%{transform:translate(-50%,105%)}18%{transform:translate(-50%,0)}80%{transform:translate(-50%,0) rotate(-2deg)}100%{transform:translate(-50%,105%)}}
+#ioesco{position:fixed;left:50%;bottom:0;width:min(78vw,380px);z-index:60;transform:translate(-50%,110%);pointer-events:none}
+#ioesco img{display:block;width:100%;filter:drop-shadow(6px 6px 0 rgba(43,33,64,.8))}
+#ioesco .iob{position:absolute;left:-4%;top:6%;max-width:none;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;font:900 clamp(15px,4.4vw,19px)/1.2 CooperBlk,Georgia,serif;box-shadow:4px 4px 0 var(--ink);transform:rotate(-4deg);z-index:2}
+#ioesco .iob::after{content:"";position:absolute;right:22%;bottom:-18px;border:9px solid transparent;border-top:14px solid var(--ink)}
+#ioesco.show{animation:ioesco 3.4s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes ioesco{0%{transform:translate(-50%,110%)}14%{transform:translate(-50%,0)}84%{transform:translate(-50%,0) rotate(-2deg)}100%{transform:translate(-50%,110%)}}
 .ch-noi{background:#000}.ch-noi img{width:100%;height:100%;object-fit:cover;display:block}
+#ioesco .iob span{display:block;white-space:nowrap}
+#seal{position:absolute;left:50%;top:56%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:4;padding:0}
+#seal::after{content:"";position:absolute;inset:24%;border-radius:50%;border:4px solid var(--rose);box-shadow:0 0 0 2px #fff;animation:sealp 1.3s ease-out infinite}
+@keyframes sealp{0%{transform:scale(1);opacity:1}100%{transform:scale(2);opacity:0}}
+#intro.opened #seal{display:none}
 </style>
 <style>
 /* PIÙ MEMPHIS: ombre a righe, pattern, zigzag */
@@ -253,10 +261,11 @@ header::after{content:"";position:absolute;z-index:-1;right:-30px;top:120px;widt
     <button class="map" id="winx" type="button">🔁 Rivincita</button>
   </div>
 </div>
-<img id="ioesco" src="ioesco.png" alt="" onerror="this.remove()">
+<div id="ioesco" aria-hidden="true"><div class="iob" id="iob"></div><img src="ioesco.png" alt="" onerror="this.parentNode.remove()"></div>
 <div id="intro" role="dialog" aria-label="Busta d'invito">
   <div>
-    <div class="env" id="env" aria-hidden="true">
+    <div class="env" id="env">
+<button type="button" class="seal" id="seal" aria-label="Apri la busta"></button>
 <div id="joke" role="status"></div>
 <div class="invito" id="invito" aria-live="polite"><span class="inv1">C'è BOOSTA per te!</span><span class="inv2">19 dicembre<br>ore 14:30</span><span class="inv3">Marti non voleva venire.<br>Ale non trovava la strada.<br>Ci vediamo lì.</span><span class="inv4">Tocca per andare avanti ▶</span></div>
       <svg viewBox="0 0 300 200">
@@ -657,9 +666,10 @@ function openEnv(){$('joke').textContent='';$('intro').classList.add('opened');$
 let goT=0;function goOn(){if(!$('intro').classList.contains('opened')||$('intro').classList.contains('gone'))return;unlockV();clearTimeout(goT);$('intro').classList.add('gone');window.scrollTo(0,0);tune();}
 $('intro').addEventListener('click',e=>{if($('intro').classList.contains('opened')&&!e.target.closest('button'))goOn();});
 $('open').addEventListener('click',()=>{unlockV();openEnv();});
+$('seal').addEventListener('click',e=>{e.stopPropagation();unlockV();openEnv();});
 let tries=0;
 const jokes=['Troppo tardi: sei già in lista. 25 posti, uno è tuo.','Maria non c\'è. C\'è Marti, ed è peggio.','Va bene, esci… dalla busta! 💌'];
-$('nope').addEventListener('click',()=>{{const im=$('ioesco');if(im&&im.naturalWidth){im.classList.remove('show');void im.offsetWidth;im.classList.add('show');}}$('joke').textContent=jokes[Math.min(tries,jokes.length-1)];tries++;if(tries>=3)setTimeout(openEnv,900);});
+$('nope').addEventListener('click',()=>{const jk=jokes[Math.min(tries,jokes.length-1)];{const w=$('ioesco'),im=w&&w.querySelector('img');if(im&&im.naturalWidth){$('iob').innerHTML=((tries===0?'E no! ':'')+jk).replace(/([:.…]) (?=\S)/g,'$1\n').split('\n').map(s=>'<span>'+s.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join('');w.classList.remove('show');void w.offsetWidth;w.classList.add('show');$('joke').textContent='';}else $('joke').textContent=jk;}tries++;if(tries>=3)setTimeout(openEnv,900);});
 
 /* sfondo casuale quando si riapre la busta */
 const BGS=['linear-gradient(160deg,var(--mint),var(--lilac))','linear-gradient(180deg,var(--powder),var(--salmon))','linear-gradient(180deg,var(--rose),var(--mustard))',
