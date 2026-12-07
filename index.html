@@ -79,6 +79,8 @@ html{overflow-x:hidden}html,body{overflow-x:clip;max-width:100%}body{overscroll-
 .pick .roast{display:block;margin-top:8px;font:600 12px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);text-align:left;opacity:.85}
 .fantasmino{position:fixed;bottom:-80px;z-index:55;pointer-events:none;opacity:0;animation:ghostup 3s ease-in forwards;filter:drop-shadow(2px 0 0 #2b2140) drop-shadow(-2px 0 0 #2b2140) drop-shadow(0 2px 0 #2b2140) drop-shadow(0 -2px 0 #2b2140) drop-shadow(3px 3px 0 rgba(43,33,64,.35))}
 @keyframes ghostup{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}30%{transform:translate(14px,-30vh)}55%{transform:translate(-14px,-60vh)}85%{opacity:.9}100%{transform:translate(10px,-115vh);opacity:0}}
+.finwrap .rvm{position:relative;left:auto;bottom:auto;display:block;margin:14px auto 4px;max-width:86%}
+.finwrap .rvm::after{right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%);border:12px solid transparent;border-top:16px solid var(--ink)}
 </style>
 <style>
 /* PIÙ MEMPHIS: ombre a righe, pattern, zigzag */
@@ -386,7 +388,7 @@ header{padding:10px max(2vw,6px) 0;text-align:center}
   </div>
 </header>
 <nav class="ep-nav" aria-label="Puntate">
-  <a href="#si"><span data-sprite="icoSi" data-scale="3" aria-hidden="true"></span> 1 · Il Sì</a><a href="#viaggio"><span data-sprite="icoViaggio" data-scale="2" aria-hidden="true"></span> 2 · Il Viaggio</a><a href="#cena"><span data-sprite="icoCena" data-scale="2" aria-hidden="true"></span> 3 · La Cena</a><a href="#guardaroba"><span data-sprite="icoGuard" data-scale="2" aria-hidden="true"></span> Guardaroba</a><a href="#quiz"><span data-sprite="icoQuiz" data-scale="2" aria-hidden="true"></span> Quiz</a><a href="#rissa">👊 Lite</a><a href="#salotto"><span data-sprite="heart" data-scale="2" aria-hidden="true"></span> Chat del Cuore</a><a href="#letto">Finale</a><a href="#" id="replay">💌 Riapri la busta</a>
+  <a href="#si"><span data-sprite="icoSi" data-scale="3" aria-hidden="true"></span> 1 · Il Sì</a><a href="#viaggio"><span data-sprite="icoViaggio" data-scale="2" aria-hidden="true"></span> 2 · Il Viaggio</a><a href="#cena"><span data-sprite="icoCena" data-scale="2" aria-hidden="true"></span> 3 · La Cena</a><a href="#guardaroba"><span data-sprite="icoGuard" data-scale="2" aria-hidden="true"></span> Guardaroba</a><a href="#quiz"><span data-sprite="icoQuiz" data-scale="2" aria-hidden="true"></span> Quiz</a><a href="#rissa">👊 Lite</a><a href="#salotto"><span data-sprite="heart" data-scale="2" aria-hidden="true"></span> Daje de Chat</a><a href="#letto">Finale</a><a href="#" id="replay">💌 Riapri la busta</a>
 </nav>
 
 <style>
@@ -586,11 +588,11 @@ form.send textarea{min-height:80px;resize:vertical}
   </section>
 
   <section class="ep" id="salotto">
-    <span class="tag lab">IN DIRETTA</span>
-    <h2>La Chat del Cuore</h2>
-    <p>Lasciate un messaggio agli sposi: auguri, ricordi, consigli matrimoniali (anche pessimi). Li leggeremo tutti.</p>
+    <span class="tag lab">CICIARÉMM UN CICININ</span>
+    <h2>Daje de Chat</h2>
+    <p>Si comunica che questo è il gruppo. Non un gruppo: il gruppo. Si scrivono auguri, consigli che nessuno ha chiesto, lamentele. Per oroscopi, prestiti e cortesie rivolgersi allo sportello, che è questo. Le pratiche si evadono in ordine di arrivo. L'arrivo non è previsto.</p>
     <p class="cnt" id="cnt"></p>
-    <div class="wall" id="wall" aria-live="polite"><div class="empty">Ancora nessun messaggio. Rompete il ghiaccio!</div></div>
+    <div class="wall" id="wall" aria-live="polite"><div class="empty">Ancora niente. Rompete er ghiaccio!</div></div>
     <form class="send" id="send">
       <div class="row">
         <input id="cname" maxlength="40" placeholder="Il tuo nome" autocomplete="name" required aria-label="Il tuo nome">
@@ -598,7 +600,7 @@ form.send textarea{min-height:80px;resize:vertical}
       </div>
       <div class="stk" id="stk" aria-label="Manda una figurina"></div>
       <textarea id="ctext" maxlength="500" placeholder="Scrivi un messaggio e aggiungi le figurine qui sopra!" required aria-label="Messaggio"></textarea>
-      <button class="big sendh" type="submit"><span data-sprite="heart" data-scale="3" aria-hidden="true"></span>Invia</button>
+      <button class="big sendh" type="submit"><span data-sprite="heart" data-scale="3" aria-hidden="true"></span>Daje!</button>
       <div id="cstatus" role="status"></div>
     </form>
     <div class="demo" id="demo"></div>
@@ -648,7 +650,7 @@ form.send textarea{min-height:80px;resize:vertical}
 const API='https://script.google.com/macros/s/AKfycbxXkSftoHhMDyaeDN0kF9VSeGc_32eo--oPAxc5lSx_U32w29eqj9WGmGqgDNgTSrmr/exec';
 
 const $=id=>document.getElementById(id);
-const STK={marti:'Marti',ale:'Ale',chomp:'Ti mangio la testa!',martiKiss:'Muah!',aleHeart:'Love!',kiss:'Bacio!',sposa:'La sposa',sposo:'Lo sposo',aleNota:'Una nota sola',aleGuitar:'Rock!',martiPizza:'Pizza!',martiScream:'Nooo!',martiPoint:'Vai a casa!',martiNo:'Il dito',aleBoom:'Boom!'};
+const STK={marti:'Marti',ale:'Ale',chomp:'Ti mangio la testa!',martiKiss:'Muah!',aleHeart:'Love!',kiss:'Bacio!',sposa:'La sposa',sposo:'Lo sposo',aleNota:'Una nota sola',aleGuitar:'Rock!',aleGhost:'Buuuh!',martiPizza:'Pizza!',martiScream:'Nooo!',martiPoint:'Vai a casa!',martiNo:'Il dito',aleBoom:'Boom!'};
 let ac=null;
 function jingle(){
   try{
@@ -700,7 +702,7 @@ CLIPS.forEach((s,i)=>{const t=document.createElement('video');t.muted=true;t.pre
 let sGain=null;
 function songGraph(){try{if(sGain)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const src=ac.createMediaElementSource(song);sGain=ac.createGain();src.connect(sGain);sGain.connect(ac.destination);}catch(e){}}
 function duck(v){try{if(sGain&&ac){sGain.gain.cancelScheduledValues(ac.currentTime);sGain.gain.setTargetAtTime(v,ac.currentTime,.35);}else song.volume=v;}catch(e){}}
-function unlockV(){songGraph();const v=$('clipv');if(v.dataset.ul||!v.src)return;v.muted=false;const p=v.play();if(p)p.then(()=>{v.pause();v.currentTime=0;v.dataset.ul=1;}).catch(()=>{});}
+function unlockV(){songGraph();try{if(typeof jg!=='undefined'&&jg.src&&!jg.dataset.ul){jg.muted=true;jg.play().then(()=>{jg.pause();jg.muted=false;jg.dataset.ul=1;}).catch(()=>{jg.muted=false;});}}catch(e){}const v=$('clipv');if(v.dataset.ul||!v.src)return;v.muted=false;const p=v.play();if(p)p.then(()=>{v.pause();v.currentTime=0;v.dataset.ul=1;}).catch(()=>{});}
 function nextClip(){const L=clipList();if(!L.length)return;const v=$('clipv');const k=L.indexOf(v.dataset.src);if(L.length===1){v.currentTime=0;return;}setClip(L[(k+1)%L.length]);}
 $('clipv').addEventListener('ended',()=>{const v=$('clipv');nextClip();if($('scr').dataset.ch==='clip'){v.muted=muted||tvAway;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}});
 const song=new Audio('canzone.m4a');song.addEventListener('error',()=>{if(!song.dataset.fb){song.dataset.fb=1;song.src='canzone.mp3';song.load();}},{once:true});song.preload='auto';song.loop=true;
@@ -758,7 +760,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(es=>{const vis=es[
 /* mini jingle: un pezzetto di canzone quando compare un personaggio in grande */
 const JINGLE_START=0,JINGLE_LEN=3.6;const jg=new Audio();jg.preload='auto';let jgT=0;
 song.addEventListener('loadedmetadata',()=>{if(!jg.src)jg.src=song.currentSrc||song.src;});
-document.addEventListener('jingle',()=>{if(muted||rvmOn||!jg.src)return;const lvl=tvAway?.07:(scr.dataset.ch==='clip'?.18:1);duck(0);
+document.addEventListener('jingle',e=>{const fb=e.detail&&e.detail.fb;if(muted||rvmOn)return;if(!jg.src||jg.error){if(fb)sfx(fb);return;}const lvl=tvAway?.07:(scr.dataset.ch==='clip'?.18:1);duck(0);
   try{jg.currentTime=JINGLE_START;}catch(e){}jg.play().catch(()=>{});clearTimeout(jgT);jgT=setTimeout(()=>{jg.pause();duck(lvl);},JINGLE_LEN*1000);});
 document.addEventListener('rvm:open',()=>{rvmOn=true;clearTimeout(loopT);try{$('clipv').pause();}catch(e){}song.pause();});
 document.addEventListener('rvm:close',()=>{rvmOn=false;if(tvAway)tvLeave();else tvBack();});
@@ -804,6 +806,7 @@ const SPR={
  icoGuard:{pal:{},a:["......kk......", ".......k......", "......kk......", ".....k..k.....", "...kk....kk...", ".kk........kk.", "kkkkkkkkkkkkkk", "...kmmmmmmk...", "...kmmmmmmk...", "..kmmmmmmmmk..", ".kmmmmmmmmmmk.", ".kkkkkkkkkkkk."]},
  icoQuiz:{pal:{},a:["kkkkkkkkkk", "kyyyyyyyyk", "kyykkkkyyk", "kyyyyyykyk", "kyyyykkyyk", "kyyyykyyyk", "kyyyyyyyyk", "kyyyykyyyk", "kyyyyyyyyk", "kkkkkkkkkk"]},
  icoLetto:{pal:{},a:["k.............", "k.kkk.........", "kkzzzkkkkkkkkk", "kkkkkbbbbbbbbk", "kbbbbbbbbbbbbk", "kkkkkkkkkkkkkk", "k............k"]},
+ aleGhost:{pal:{h:'#5a3a2a',w:'#ffffff',b:'#4a6a8a',d:'#2a3550'},a:["....kkkk......", "...khhhhk.....", "..kwwwwwwk....", ".kwwwwwwwwk...", "kwwwwwwwwwwk..", "kwkbbkkbbkwk..", "kwkbbkkbbkwk..", "kwwwwwwwwwwk..", "kwwwwkkwwwwk..", "kwwwwkkwwwwwk.", "kwwwwwwwwwwwk.", "kwwwwwwwwwwwwk", "kwwwwwwwwwwwwk", "kwkwwkwwkwwkwk", ".k.kk.kk.kk.k.", "...kdk..kdk...", "...kdk..kdk...", "..kkkk..kkkk.."]},
  martiPizza:{pal:{h:'#3b2a22',n:'#555555',o:'#e08a2e'},a:[".....kkkk............", "....khhhhk...........", "....khhhhk...........", ".....khhk............", "...kkhhhhkk..........", "..khhhhhhhhk..kko....", "..khsssssshkkkyyo....", "..hkkksskkkkypyyokk..", "..khskppkkyyyyypossk.", "...ksssssykkyypyossk.", "....kppppy..kkkkokk..", "...krrrrrrk...rrk....", "..krrrrrrrrk..rrk....", ".krnnnnnnnnrk.rk.....", ".ksnnnnnnnnsk........", "..krrrrrrrrk.........", "..krrrrrrrrk.........", "...kks..skk..........", "..kpp....ppk........."]},
  aleGuitar:{pal:{h:'#5a3a2a',d:'#2a3550',v:'#6e6b3c',x:'#8f8b55',b:'#4a6a8a',o:'#d98b3a',e:'#6b3e1f'},a:[".....kkkkkk......", "....khhhhhhk.....", "...khhhhhhhhk....", "...khhhhhhhhk....", "...khsssssshk....", "...khbbkkbbhk....", "...khsssssshk.kk.", "....kshhhhsk..kek", "....kssssssk.kkk.", ".....kssssk.ss...", "....kvvkkvvkss...", "...kvvvkvvkek....", "...kkkkkvkevk....", "..koooookevsk....", ".koookoookvsk....", ".kookssookvk.....", ".koookoookvk.....", "..koooookkdk.....", "...kkkkk.kdk.....", "....kddk.kdk.....", "....kkkk.kkk.....", "...kkkk..kkkk...."]},
  aleNota:{pal:{h:'#5a3a2a',d:'#2a3550',v:'#6e6b3c',x:'#8f8b55',b:'#4a6a8a',o:'#d98b3a',e:'#6b3e1f',R:'#ff3d7f',n:'#555555'},a:["..................kk................", "..................kk................", ".....kkkkkk.......k.................", "....khhhhhhk......k.................", "...khhhhhhhhk...kkk...y....o...y....", "...khhhhhhhhk...kkk.y.oy..yo..oy....", "...khsssssshk........yooyyoooyoy..o.", "...khbbkkbbhk......y.yoooRRRooyy.y..", "...khsssssshk.kk....yyooRRRRRoooy...", "....kshhhhsk..kek....yooRRkRRooyy...", "....kssssssk.kkk....yyoooRRRooy.yy..", ".....kssssk.ss.....y..yoooyoooyy..y.", "....kvvkkvvkss.......y.yyoyyy.y.....", "...kvvvkvvkek..........y..k..y......", "...kkkkkvkevk..........kssssk.......", "..koooookevsk...........kppppk......", ".koookoookvsk..........krrrrrrk.....", ".kookssookvk..........krrrrrrrrk....", ".koookoookvk.........krnnnnnnnnrk...", "..koooookkdk.........ksnnnnnnnnsk...", "...kkkkk.kdk..........krrrrrrrrk....", "....kddk.kdk..........krrrrrrrrk....", "....kkkk.kkk...........kks..skk.....", "...kkkk..kkkk.........kpp....ppk...."]},
@@ -889,7 +892,7 @@ function pixSpace(){if(pixDone)return;pixDone=true;
  const m=sp.querySelector('.moon');m.style.cssText+=`;background:url(${mo}) center/contain no-repeat;border:0;border-radius:0;box-shadow:none;image-rendering:pixelated`;
 }
 let partyT=0;
-function party(){pixSpace();sfx('win');clearInterval(partyT);let n=0;const go=()=>{if($('win').hidden){clearInterval(partyT);return;}
+function party(){pixSpace();document.dispatchEvent(new CustomEvent('jingle',{detail:{fb:'win'}}));clearInterval(partyT);let n=0;const go=()=>{if($('win').hidden){clearInterval(partyT);return;}
   const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.12+Math.random()*.7);
   n++%2?hearts(x,y,16):stars(x,y,14);};go();hearts(null,null,40);partyT=setInterval(go,550);}
 function stars(x,y,n){
@@ -937,10 +940,10 @@ const QS=[
  ['Chi si pettina convinto di essere Liam Gallagher nel \'95, ma allo specchio si ritrova Dario Argento?','Ale','Il ciuffo è Britpop, il risultato è horror.'],
  ['Chi dice "ti mangio la testa" come forma di affetto?','Marti','Le sue metafore sono atroci. E sincere.'],
  ['Chi riesce a trasformare l\'acquisto di uno spazzolino da denti in una ricerca di mercato?','Ale','Il sì l\'ha detto. Dopo aver confrontato tre preventivi.'],
- ['Chi, a una certa ora della sera, inizia a sbadigliare e a perdere colore, trasformandosi nel fantasma di Casper?','Ale','Se diventa bianco anche la sera del 19, è tutto normale.','ghost'],
+ ['Chi, a una certa ora della sera, inizia a sbadigliare e a perdere colore, trasformandosi nel fantasma di Casper?','Ale','Se diventa bianco anche la sera del 19, è tutto normale.','ghost',['aleGhost',['BUUUH!!','BUUUUUH!!']]],
  ['Chi ha battuto le mani per farsi largo tra i turisti in ascensore, come con i piccioni in Piazza Duomo?','Marti','Metodo testato. Funziona anche con gli invitati al buffet.'],
  ['Chi, per parcheggiare una macchina, fa manovra come se fosse al volante del camion della Coca-Cola di Babbo Natale?','Ale','Lasciategli spazio. Tanto spazio.'],
- ['Chi, in viaggio in Thailandia, per paura di morire di fame ha fatto scorta di snack nelle tasche, per poi ritrovarsi ricoperta di formiche?','Marti','In caso di carestia, cercate lei. Ma controllate le tasche.'],
+ ['Chi, in viaggio in Thailandia, per paura di morire di fame ha fatto scorta di snack nelle tasche, per poi ritrovarsi ricoperta di formiche?','Marti','In caso di carestia, cercate lei. Ma controllate le tasche.','',['martiPizza',['GNAM!!','SLURP!!']]],
  ['Chi riesce a lamentarsi anche di una bella giornata?','Entrambi','Due voci, un solo coro di lamentele.'],
  ['Chi ha concimato la Baia dei Porci, facendoci fermare nel nulla perché non riusciva ad aspettare?','Ale','Rivoluzione cubana, emergenza Farina.'],
  ['Chi a questo matrimonio non ci voleva neanche venire?','Marti','E invece eccola. Che barba, che noia… che amore.']
@@ -957,7 +960,7 @@ let score=0,done=0;
 function renderQuiz(){score=0;done=0;$('score').textContent='';
  $('qs').innerHTML=QS.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="choice"><button data-i="${i}" data-a="Marti">Marti</button><button data-i="${i}" data-a="Ale">Ale</button><button data-i="${i}" data-a="Entrambi">Tutti e due</button></div><div class="ans" id="a${i}"></div></div>`).join('');}
 let mT=0;
-function manga(good,r,dur,scBoost){document.dispatchEvent(new Event('jingle'));const m=$('manga'),k=r[0];rc[k]=(rc[k]||0)+1;
+function manga(good,r,dur,scBoost){const m=$('manga'),k=r[0];rc[k]=(rc[k]||0)+1;
   m.classList.toggle('good',!!good);{const t=r[1][(rc[k]-1)%r[1].length],i=t.indexOf('!! ');
    if(i>0&&dur){$('mtxt').innerHTML='<span class="l1">'+t.slice(0,i+2)+'</span><span class="l2">'+t.slice(i+3)+'</span>';}else $('mtxt').textContent=t;}
   const sp=SPR[r[0]],w=sp.a[0].length,hh=sp.a.length,sc=Math.max(6,Math.min(scBoost?34:26,Math.floor(innerWidth*(scBoost?.95:.8)/w),Math.floor(innerHeight*(scBoost?.65:.55)/hh)));
@@ -971,10 +974,10 @@ $('qs').addEventListener('click',e=>{
   b.parentNode.dataset.done=1;b.classList.add(right?'ok':'no');
   if(!right)b.parentNode.querySelector(`[data-a="${q[1]}"]`).classList.add('ok');
   const a=$('a'+b.dataset.i);a.textContent=(right?RIGHT[ri++%RIGHT.length]:WRONG[wi++%WRONG.length])+' '+q[2];
-  const sp=document.createElement('span');const R=pick(q[1],right);sp.innerHTML=sprite(R[0]==='dito'?'martiNo':R[0],3);[...sp.children].reverse().forEach(sv=>{sv.classList.add(right?'jump':'shake');a.prepend(sv);});
+  const sp=document.createElement('span');const R=(right&&q[4])?q[4]:pick(q[1],right);sp.innerHTML=sprite(R[0]==='dito'?'martiNo':R[0],3);[...sp.children].reverse().forEach(sv=>{sv.classList.add(right?'jump':'shake');a.prepend(sv);});
   if(right)score++;done++;
   manga(right,R);if(right)hearts();if(right&&q[3]==='ghost')setTimeout(ghosts,250);sfx(right?'ok':'no');
-  if(done===QS.length){setTimeout(()=>sfx('fanfare'),1600);
+  if(done===QS.length){setTimeout(()=>document.dispatchEvent(new CustomEvent('jingle',{detail:{fb:'fanfare'}})),1600);
     const N=QS.length,pc=score/N;const msg=pc>=.8?'Siete praticamente di famiglia.':pc>=.5?'Esame superato, ma attenzione a cena.':'Vi conoscono? Chiedete a Marti uno snack.';
     const who=pc>=.5?sprite(pc>=.8?'ale':'marti',5).replace('class="spr','class="spr jump'):sprite('martiNo',5).replace('class="spr','class="spr shake');
     $('score').innerHTML=`<div class="hiscore"><div class="px">GAME OVER · IL TUO PUNTEGGIO</div><div class="big">${score}/${N}</div><div class="msg">${msg}</div>${who}<form class="hsform" id="hsform"><input id="hsname" maxlength="30" placeholder="Il tuo nome" required aria-label="Il tuo nome"><input id="hscode" maxlength="10" placeholder="Codice" inputmode="numeric" required aria-label="Codice d'invito"><button type="submit">🏆 Salva in classifica</button></form><div id="hsmsg" role="status"></div></div>`;
@@ -1002,7 +1005,7 @@ function render(list){
   if(list.length===lastN)return;lastN=list.length;
   const w=$('wall'),atBottom=w.scrollHeight-w.scrollTop-w.clientHeight<40;
   w.replaceChildren();
-  if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Ancora nessun messaggio. Rompete il ghiaccio!';w.append(e);return;}
+  if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Ancora niente. Rompete er ghiaccio!';w.append(e);return;}
   const mine=(get(LSN)||'').trim().toLowerCase();
   list.forEach((m,i)=>{const d=document.createElement('div');const k=hashN(m.n),me=mine&&m.n.trim().toLowerCase()===mine;
     d.className='msg '+(me?'me':'c'+(k%5));const av=document.createElement('span');av.className='av';av.setAttribute('aria-hidden','true');
@@ -1012,7 +1015,7 @@ function render(list){
         const i=document.createElement('span');i.className='ist';i.title=STK[mm[1]];i.innerHTML=sprite(mm[1],sc);s.append(i);}else if(x)s.append(document.createTextNode(x));});}
     const tm=document.createElement('time');tm.textContent=fmt(m.t);d.append(b,s,tm);w.append(d);});
   if(atBottom||lastN<=list.length)w.scrollTop=w.scrollHeight;
-  $('cnt').textContent=list.length?list.length+(list.length===1?' messaggio nel cuore':' messaggi nel cuore')+' ♥ manca il tuo!':'';
+  $('cnt').textContent=list.length?list.length+(list.length===1?' messaggio':' messaggi')+' · manca er tuo!':'';
 }
 async function load(){
   if(!live){let l=[];try{l=JSON.parse(get(LS)||'[]')}catch(e){}render(l);return;}
@@ -1045,7 +1048,7 @@ load();setInterval(()=>{if(!document.hidden)load();},8000);
 
 
 document.querySelectorAll('.cast figure').forEach((f,i)=>{f.style.cursor='pointer';f.setAttribute('role','button');f.tabIndex=0;
-  const go=()=>{manga(true,i===0?['marti',['ARCHISTAR!!','MARTI!!']]:['ale',['BRITPOP!!','ALE!!']]);hearts();};
+  const go=()=>{manga(true,i===0?['marti',['MARTI!!']]:['ale',['ALE!!']]);hearts();};
   f.addEventListener('click',go);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
 
 
@@ -1152,6 +1155,11 @@ let li=0;
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('show'))close();});}
 function bedTap(){const b=$('bubble');const k=li%LINES.length;b.textContent=LINES[k];li++;if(k===2){const f=$('fin');f.classList.remove('show');void f.offsetWidth;f.classList.add('show');const r=b.getBoundingClientRect();hearts(r.left+r.width/2,r.top+r.height/2,34);}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
 $('bed').addEventListener('click',bedTap);
+/* le battute finali partono da sole quando il finale è sullo schermo */
+{let autoT=0;const step=()=>{if(li>=3){clearInterval(autoT);autoT=0;return;}bedTap();};
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{const vis=es[0].isIntersecting;
+   if(vis&&!autoT&&li<3){autoT=setInterval(step,2600);setTimeout(()=>{if(li===0)bedTap();},900);}
+   else if(!vis&&autoT){clearInterval(autoT);autoT=0;}},{threshold:.45}).observe($('bed'));}
 $('bed').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bedTap();}});
 }
 </script>
