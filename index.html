@@ -657,7 +657,10 @@ function setClip(s){const v=$('clipv');if(v.dataset.src===s)return;v.dataset.src
 CLIPS.forEach((s,i)=>{const t=document.createElement('video');t.muted=true;t.preload='metadata';
   t.addEventListener('loadedmetadata',()=>{avail[i]=s;const L=clipList();const v=$('clipv');if(!v.dataset.src||v.error||L.indexOf(v.dataset.src)>L.indexOf(s))setClip(L[0]);t.removeAttribute('src');t.load();});
   t.src=s;});
-function unlockV(){const v=$('clipv');if(v.dataset.ul||!v.src)return;v.muted=false;const p=v.play();if(p)p.then(()=>{v.pause();v.currentTime=0;v.dataset.ul=1;}).catch(()=>{});}
+let sGain=null;
+function songGraph(){try{if(sGain)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const src=ac.createMediaElementSource(song);sGain=ac.createGain();src.connect(sGain);sGain.connect(ac.destination);}catch(e){}}
+function duck(v){try{if(sGain&&ac){sGain.gain.cancelScheduledValues(ac.currentTime);sGain.gain.setTargetAtTime(v,ac.currentTime,.35);}else song.volume=v;}catch(e){}}
+function unlockV(){songGraph();const v=$('clipv');if(v.dataset.ul||!v.src)return;v.muted=false;const p=v.play();if(p)p.then(()=>{v.pause();v.currentTime=0;v.dataset.ul=1;}).catch(()=>{});}
 function nextClip(){const L=clipList();if(!L.length)return;const v=$('clipv');const k=L.indexOf(v.dataset.src);if(L.length===1){v.currentTime=0;return;}setClip(L[(k+1)%L.length]);}
 $('clipv').addEventListener('ended',()=>{const v=$('clipv');nextClip();if($('scr').dataset.ch==='clip'){v.muted=muted;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}});
 const song=new Audio('canzone.m4a');song.addEventListener('error',()=>{if(!song.dataset.fb){song.dataset.fb=1;song.src='canzone.mp3';song.load();}},{once:true});song.preload='auto';song.loop=true;
@@ -665,14 +668,14 @@ function drawNoise(){const img=nctx.createImageData(160,120),d=img.data;for(let 
 function hiss(ms){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*ms/1000|0,buf=ac.createBuffer(1,n,ac.sampleRate),c=buf.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*.08;const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start();}catch(e){}}
 let loopT=0;
 function tvLoop(){clearTimeout(loopT);if(!hasClip())return;const v=$('clipv');
- const toClip=()=>{st0('off static',null,'CH 9');if(!muted)hiss(180);loopT=setTimeout(()=>{st0('off','clip','CH 9');try{if(v.ended)nextClip();try{song.pause();}catch(e){}v.muted=muted;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}catch(e){}
+ const toClip=()=>{st0('off static',null,'CH 9');if(!muted)hiss(180);loopT=setTimeout(()=>{st0('off','clip','CH 9');try{if(v.ended)nextClip();duck(.18);if(!muted&&song.paused)song.play().catch(()=>{});v.muted=muted;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}catch(e){}
    loopT=setTimeout(toPhoto,10000);},220);};
- const toPhoto=()=>{try{v.pause();}catch(e){}if(!muted)song.play().catch(()=>{});st0('off static',null,'CH 19');if(!muted)hiss(180);loopT=setTimeout(()=>{st0('on',null,'CH 19');loopT=setTimeout(toClip,3500);},220);};
+ const toPhoto=()=>{try{v.pause();}catch(e){}duck(1);if(!muted&&song.paused)song.play().catch(()=>{});st0('off static',null,'CH 19');if(!muted)hiss(180);loopT=setTimeout(()=>{st0('on',null,'CH 19');loopT=setTimeout(toClip,3500);},220);};
  loopT=setTimeout(toClip,4500);}
 let st0=()=>{};
 function tune(){
   tuneT.forEach(clearTimeout);tuneT=[];clearTimeout(loopT);try{$('clipv').pause();}catch(e){}cancelAnimationFrame(nRaf);nRaf=0;
-  try{song.pause();song.currentTime=0;}catch(e){}
+  try{song.pause();song.currentTime=0;}catch(e){}duck(1);
   const st=(cls,ch,txt)=>{scr.className='scr '+cls;if(ch)scr.dataset.ch=ch;else delete scr.dataset.ch;osd.textContent=txt;
     if(cls.includes('static')){if(!nRaf)drawNoise();}else{cancelAnimationFrame(nRaf);nRaf=0;}};st0=st;
   let seq=[[0,'off static',null,'CH 1'],[500,'off','bars','CH 7'],[1300,'off static',null,'CH 12'],[1700,'off','bars','CH 15'],[2400,'off static',null,'CH 19 ▸▸'],[3050,'roll',null,''],[3950,'on',null,'CH 19']];
