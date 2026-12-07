@@ -1,7 +1,7 @@
 {
   "name": "Casa Farina-Palocci",
   "short_name": "Farinocci",
-  "start_url": "./",
+  "start_url": "./#codice=1912",
   "display": "standalone",
   "background_color": "#fff4e0",
   "theme_color": "#3ee0b5",
