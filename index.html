@@ -756,7 +756,7 @@ function tvLeave(){const v=$('clipv');clearTimeout(loopT);try{v.pause();}catch(e
   duck(.07);if(!muted&&song.paused&&(scr.classList.contains('on')||scr.dataset.ch==='clip'))song.play().catch(()=>{});}
 if('IntersectionObserver' in window){new IntersectionObserver(es=>{const vis=es[0].intersectionRatio>.25;if(vis===!tvAway)return;tvAway=!vis;if(tvAway)tvLeave();else tvBack();},{threshold:[0,.25,.5]}).observe($('tv'));}
 /* mini jingle: un pezzetto di canzone quando compare un personaggio in grande */
-const JINGLE_START=0,JINGLE_LEN=2.4;const jg=new Audio();jg.preload='auto';let jgT=0;
+const JINGLE_START=0,JINGLE_LEN=3.6;const jg=new Audio();jg.preload='auto';let jgT=0;
 song.addEventListener('loadedmetadata',()=>{if(!jg.src)jg.src=song.currentSrc||song.src;});
 document.addEventListener('jingle',()=>{if(muted||rvmOn||!jg.src)return;const lvl=tvAway?.07:(scr.dataset.ch==='clip'?.18:1);duck(0);
   try{jg.currentTime=JINGLE_START;}catch(e){}jg.play().catch(()=>{});clearTimeout(jgT);jgT=setTimeout(()=>{jg.pause();duck(lvl);},JINGLE_LEN*1000);});
