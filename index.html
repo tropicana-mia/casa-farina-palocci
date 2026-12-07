@@ -77,6 +77,8 @@ html{overflow-x:hidden}html,body{overflow-x:clip;max-width:100%}body{overscroll-
 #intro.opened #seal{display:none}
 .ch-noi{position:absolute}.ch-noi .noicap{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:900 clamp(10px,3vw,15px)/1.2 CooperBlk,Georgia,serif;color:var(--mustard);background:rgba(43,33,64,.82);padding:4px 6px;letter-spacing:.04em;white-space:nowrap}
 .pick .roast{display:block;margin-top:8px;font:600 12px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);text-align:left;opacity:.85}
+.fantasmino{position:fixed;bottom:-80px;z-index:55;pointer-events:none;opacity:0;animation:ghostup 3s ease-in forwards;filter:drop-shadow(2px 0 0 #2b2140) drop-shadow(-2px 0 0 #2b2140) drop-shadow(0 2px 0 #2b2140) drop-shadow(0 -2px 0 #2b2140) drop-shadow(3px 3px 0 rgba(43,33,64,.35))}
+@keyframes ghostup{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}30%{transform:translate(14px,-30vh)}55%{transform:translate(-14px,-60vh)}85%{opacity:.9}100%{transform:translate(10px,-115vh);opacity:0}}
 </style>
 <style>
 /* PIÙ MEMPHIS: ombre a righe, pattern, zigzag */
@@ -900,6 +902,15 @@ function stars(x,y,n){
     e.innerHTML=`<svg width="${5*sc}" height="${5*sc}" viewBox="0 0 5 5" style="shape-rendering:crispEdges;display:block">${r}</svg>`;
     e.style.setProperty('--x',Math.cos(a)*d+'px');e.style.setProperty('--y',Math.sin(a)*d+'px');e.style.setProperty('--r',(Math.random()*180-90)+'deg');e.style.animationDelay=(Math.random()*.15)+'s';b.append(e);}
   document.body.append(b);setTimeout(()=>b.remove(),1500);}
+
+/* fantasmini a pixel */
+function ghosts(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const G=['...wwww...','..wwwwww..','.wwwwwwww.','.wkkwwkkw.','.wkkwwkkw.','wwwwwwwwww','wwwwkkwwww','wwwwkkwwww','wwwwwwwwww','wwwwwwwwww','ww.ww.ww.w'];
+ let r='',o='';G.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='.')return;o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#2b2140" transform="translate(.5 .5)"/>`;r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c==='k'?'#2b2140':'#fff'}"/>`;}));
+ const svg=`<svg viewBox="-1 -1 12 13" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;overflow:visible">${o}${r}</svg>`;
+ for(let i=0;i<14;i++){const e=document.createElement('div');e.className='fantasmino';e.innerHTML=svg;const s=34+Math.random()*40;
+   e.style.cssText=`left:${Math.random()*92}vw;width:${s}px;animation-delay:${Math.random()*.9}s;animation-duration:${2.4+Math.random()*1.4}s`;
+   document.body.append(e);setTimeout(()=>e.remove(),5200);}}
 function hearts(x,y,n){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const b=document.createElement('div');b.className='hburst';if(x!=null){b.style.left=x+'px';b.style.top=y+'px';}
@@ -923,15 +934,15 @@ function hearts(x,y,n){
    d.innerHTML=S[i%S.length](C[i%C.length]).replace(/id="cl"/,`id="cl${i}"`).replace(/url\(#cl\)/,`url(#cl${i})`);d.style.transform=`rotate(${(i%2?1:-1)*(8+i*3%14)}deg)`;ep.append(d);});}
 /* QUIZ */
 const QS=[
- ['Chi si pettina convinto di essere Liam Gallagher nel \'95, salvo poi ritrovarsi allo specchio Dario Argento?','Ale','Il ciuffo è Britpop, il risultato è horror.'],
+ ['Chi si pettina convinto di essere Liam Gallagher nel \'95, ma allo specchio si ritrova Dario Argento?','Ale','Il ciuffo è Britpop, il risultato è horror.'],
  ['Chi dice "ti mangio la testa" come forma di affetto?','Marti','Le sue metafore sono atroci. E sincere.'],
- ['Chi mangia praticamente sempre?','Entrambi','Un matrimonio fondato sugli spuntini.'],
- ['Chi, a una certa ora della sera, inizia a sbadigliare e a perdere colore, trasformandosi nel fantasma di Casper?','Ale','Se alle 22 vedete un lenzuolo che sbadiglia, è lui.'],
+ ['Chi riesce a trasformare l\'acquisto di uno spazzolino da denti in una ricerca di mercato?','Ale','Il sì l\'ha detto. Dopo aver confrontato tre preventivi.'],
+ ['Chi, a una certa ora della sera, inizia a sbadigliare e a perdere colore, trasformandosi nel fantasma di Casper?','Ale','Se diventa bianco anche la sera del 19, è tutto normale.','ghost'],
  ['Chi ha battuto le mani per farsi largo tra i turisti in ascensore, come con i piccioni in Piazza Duomo?','Marti','Metodo testato. Funziona anche con gli invitati al buffet.'],
  ['Chi, per parcheggiare una macchina, fa manovra come se fosse al volante del camion della Coca-Cola di Babbo Natale?','Ale','Lasciategli spazio. Tanto spazio.'],
  ['Chi, in viaggio in Thailandia, per paura di morire di fame ha fatto scorta di snack nelle tasche, per poi ritrovarsi ricoperta di formiche?','Marti','In caso di carestia, cercate lei. Ma controllate le tasche.'],
  ['Chi riesce a lamentarsi anche di una bella giornata?','Entrambi','Due voci, un solo coro di lamentele.'],
- ['Chi, dopo le 21, considera qualsiasi attività fuori casa una forma di accanimento terapeutico?','Ale','Stasera fa un\'eccezione. Forse.'],
+ ['Chi ha concimato la Baia dei Porci, facendoci fermare nel nulla perché non riusciva ad aspettare?','Ale','Rivoluzione cubana, emergenza Farina.'],
  ['Chi a questo matrimonio non ci voleva neanche venire?','Marti','E invece eccola. Che barba, che noia… che amore.']
 ];
 const RIGHT=['Esatto!','Bingo!','Centrato!','Giusto!','Ma certo!','Che occhio!'],WRONG=['Eh no!','Macché!','Sbagliato!','Ahia!','Proprio no!','Ritenta, andrà meglio!'],MANGA=['SBAGLIATO!!','MA DAI!!','NO!!','VERGOGNA!!'],GOOD=['BINGO!!'];let gi=0;
@@ -962,7 +973,7 @@ $('qs').addEventListener('click',e=>{
   const a=$('a'+b.dataset.i);a.textContent=(right?RIGHT[ri++%RIGHT.length]:WRONG[wi++%WRONG.length])+' '+q[2];
   const sp=document.createElement('span');const R=pick(q[1],right);sp.innerHTML=sprite(R[0]==='dito'?'martiNo':R[0],3);[...sp.children].reverse().forEach(sv=>{sv.classList.add(right?'jump':'shake');a.prepend(sv);});
   if(right)score++;done++;
-  manga(right,R);if(right)hearts();sfx(right?'ok':'no');
+  manga(right,R);if(right)hearts();if(right&&q[3]==='ghost')setTimeout(ghosts,250);sfx(right?'ok':'no');
   if(done===QS.length){setTimeout(()=>sfx('fanfare'),1600);
     const N=QS.length,pc=score/N;const msg=pc>=.8?'Siete praticamente di famiglia.':pc>=.5?'Esame superato, ma attenzione a cena.':'Vi conoscono? Chiedete a Marti uno snack.';
     const who=pc>=.5?sprite(pc>=.8?'ale':'marti',5).replace('class="spr','class="spr jump'):sprite('martiNo',5).replace('class="spr','class="spr shake');
