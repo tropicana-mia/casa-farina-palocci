@@ -329,7 +329,7 @@ header{padding:10px max(2vw,6px) 0;text-align:center}
       <div class="photo" id="photo"></div>
       <div class="ch ch-meteo"><b class="lab">METEO</b><span class="sun">☀️</span><p>Sabato 19 · Ranco<br>sole, lago e amore 💘</p></div>
       <div class="ch ch-ballo"><span class="dz" data-dancer="1"></span><span class="dz" data-dancer="2"></span><span class="dz" data-dancer="1"></span></div>
-      <div class="ch ch-clip"><video id="clipv" src="zapping.mp4" muted playsinline preload="auto"></video></div>
+      <div class="ch ch-clip"><video id="clipv" muted playsinline preload="auto"></video></div>
       <div class="ch ch-promo"><b class="lab">TELEPROMOZIONE</b><p>Materasso <i>Litigio Comfort</i>:<br>ci si lamenta meglio!</p><em>SOLO OGGI 19.12</em></div>
       <div class="ch ch-bars"></div>
       <canvas id="noise" width="160" height="120"></canvas>
@@ -648,13 +648,23 @@ $('replay').addEventListener('click',replay);$('tvreplay').addEventListener('cli
 /* TV: sintonizzazione + canzone */
 const scr=$('scr'),noise=$('noise'),osd=$('osd'),nctx=noise.getContext('2d');
 let nRaf=0,tuneT=[],muted=false;
-let clipOK=false;{const v=$('clipv');v.addEventListener('loadeddata',()=>{clipOK=true;});v.addEventListener('error',()=>{clipOK=false;});}
+let clipOK=false;
+/* video della TV: zapping1..4.mp4 (uno dopo l'altro) oppure zapping.mp4 */
+const CLIPS=['zapping1.mp4','zapping2.mp4','zapping3.mp4','zapping4.mp4','zapping.mp4'];const avail=[];
+const clipList=()=>avail.filter(Boolean);
+function hasClip(){const v=$('clipv');return clipList().length>0&&!v.error&&v.readyState>=1;}
+function setClip(s){const v=$('clipv');if(v.dataset.src===s)return;v.dataset.src=s;v.src=s;v.load();}
+CLIPS.forEach((s,i)=>{const t=document.createElement('video');t.muted=true;t.preload='metadata';
+  t.addEventListener('loadedmetadata',()=>{avail[i]=s;const L=clipList();const v=$('clipv');if(!v.dataset.src||v.error||L.indexOf(v.dataset.src)>L.indexOf(s))setClip(L[0]);t.removeAttribute('src');t.load();});
+  t.src=s;});
+function nextClip(){const L=clipList();if(!L.length)return;const v=$('clipv');const k=L.indexOf(v.dataset.src);if(L.length===1){v.currentTime=0;return;}setClip(L[(k+1)%L.length]);}
+$('clipv').addEventListener('ended',()=>{const v=$('clipv');nextClip();if($('scr').dataset.ch==='clip')v.play().catch(()=>{});});
 const song=new Audio('canzone.mp3');song.preload='auto';song.loop=true;
 function drawNoise(){const img=nctx.createImageData(160,120),d=img.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}nctx.putImageData(img,0,0);nRaf=requestAnimationFrame(drawNoise);}
 function hiss(ms){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*ms/1000|0,buf=ac.createBuffer(1,n,ac.sampleRate),c=buf.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*.08;const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start();}catch(e){}}
 let loopT=0;
-function tvLoop(){clearTimeout(loopT);if(!(clipOK||($('clipv').readyState>=2&&!$('clipv').error)))return;const v=$('clipv');
- const toClip=()=>{st0('off static',null,'CH 9');if(!muted)hiss(180);loopT=setTimeout(()=>{st0('off','clip','CH 9');try{if(v.ended)v.currentTime=0;v.play().catch(()=>{});}catch(e){}
+function tvLoop(){clearTimeout(loopT);if(!hasClip())return;const v=$('clipv');
+ const toClip=()=>{st0('off static',null,'CH 9');if(!muted)hiss(180);loopT=setTimeout(()=>{st0('off','clip','CH 9');try{if(v.ended)nextClip();v.play().catch(()=>{});}catch(e){}
    loopT=setTimeout(toPhoto,10000);},220);};
  const toPhoto=()=>{try{v.pause();}catch(e){}st0('off static',null,'CH 19');if(!muted)hiss(180);loopT=setTimeout(()=>{st0('on',null,'CH 19');loopT=setTimeout(toClip,3500);},220);};
  loopT=setTimeout(toClip,4500);}
@@ -666,7 +676,7 @@ function tune(){
     if(cls.includes('static')){if(!nRaf)drawNoise();}else{cancelAnimationFrame(nRaf);nRaf=0;}};st0=st;
   let seq=[[0,'off static',null,'CH 1'],[450,'off','meteo','CH 3'],[1150,'off static',null,'CH 5'],[1300,'off','ballo','CH 7'],[2500,'off static',null,'CH 8']];
   let t0=2650;
-  if(clipOK||($('clipv').readyState>=2&&!$('clipv').error)){seq.push([t0,'off','clip','CH 9']);const v=$('clipv');tuneT.push(setTimeout(()=>{try{v.currentTime=0;v.play().catch(()=>{});}catch(e){}},t0));const d=Math.min(4000,Math.max(1500,(v.duration||3)*1000));t0+=d;tuneT.push(setTimeout(()=>{try{v.pause();}catch(e){}},t0));seq.push([t0,'off static',null,'CH 10']);t0+=150;}
+  if(hasClip()){seq.push([t0,'off','clip','CH 9']);const v=$('clipv');tuneT.push(setTimeout(()=>{try{v.currentTime=0;v.play().catch(()=>{});}catch(e){}},t0));const d=Math.min(4000,Math.max(1500,(v.duration||3)*1000));t0+=d;tuneT.push(setTimeout(()=>{try{v.pause();}catch(e){}},t0));seq.push([t0,'off static',null,'CH 10']);t0+=150;}
   seq.push([t0,'off','promo','CH 12'],[t0+800,'off','bars','CH 15'],[t0+1400,'off static',null,'CH 19 ▸▸'],[t0+2050,'roll',null,''],[t0+2950,'on',null,'CH 19']);
   if(!muted)hiss(450);
   seq.forEach(([t,c,ch,txt])=>tuneT.push(setTimeout(()=>{st(c,ch,txt);if(c.includes('static')&&t&&!muted)hiss(200);if(c==='on'){if(!muted)song.play().catch(()=>{});tvLoop();}},t)));
