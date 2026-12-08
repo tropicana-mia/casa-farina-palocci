@@ -6,7 +6,7 @@
 <title>Casa Farina-Palocci</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest%20(2).webmanifest">
 <meta name="apple-mobile-web-app-title" content="Farinocci">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -725,7 +725,7 @@ const scr=$('scr'),noise=$('noise'),osd=$('osd'),nctx=noise.getContext('2d');
 let nRaf=0,tuneT=[],muted=false;
 let clipOK=false;
 /* video della TV: zapping1..4.mp4 (uno dopo l'altro) oppure zapping.mp4 */
-const CLIPS=[...Array.from({length:10},(_,i)=>'zapping'+(i+1)+'.mp4'),'zapping.mp4'];const avail=[];
+const CLIPS=[...Array.from({length:10},(_,i)=>'zapping'+(i+1)+'.mp4'),'part-1.mp4','part-2.mp4','part-3.mp4','part-4.mp4','part-4b.mp4','part-5.mp4','part-6.mp4','part-7.mp4','part-7b.mp4','zapping.mp4'];const avail=[];
 const clipList=()=>avail.filter(Boolean);
 function hasClip(){const v=$('clipv');return clipList().length>0&&!v.error&&v.readyState>=1;}
 function setClip(s){const v=$('clipv');if(v.dataset.src===s)return;v.dataset.src=s;v.src=s;v.load();}
