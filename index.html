@@ -99,6 +99,7 @@ p{text-wrap:pretty}
 .stkgo[hidden]{display:none}
 @keyframes stkb{50%{transform:translate(4px,-60%)}}
 .hiscore .big{background:none;border:0;box-shadow:none;padding:0;min-height:0;border-radius:0}
+.wa{margin-top:22px;text-align:center}.wa p{margin:0 0 10px;font-weight:800}.wa .wabtn{margin:6px;border:0;cursor:pointer;font:inherit}
 </style>
 <style>
 /* PIÙ MEMPHIS: ombre a righe, pattern, zigzag */
@@ -444,7 +445,7 @@ main{max-width:640px;margin:0 auto;padding:14px max(5vw,18px) 48px;display:grid;
   <section class="ep" id="viaggio">
     <span class="epico" data-sprite="icoViaggio" data-scale="6" aria-hidden="true"></span>
     <span class="tag lab">PUNTATA 2 · SI VA AL LAGO</span>
-    <h2>Seguite il navigatore, non Ale</h2>
+    <h2>Verso Ranco: seguite il navigatore, non Ale</h2>
     <div class="when">Ranco, la Saint-Tropez delle Prealpi lombarde</div>
     <p>Da Milano si va sul Lago Maggiore:<br><span style="white-space:nowrap">circa <strong>un'ora di strada</strong>.</span></p>
     <div class="timeline">
@@ -660,6 +661,7 @@ form.send textarea{min-height:80px;resize:vertical}
     <div class="finwrap" id="fin" aria-live="polite"><span class="tenerini">BACI STELLARI! ✨</span><button class="rvm" id="rvm" type="button">Mandiamo l'RVM! 📼<small>▶ CONTENUTO SEGRETO</small></button><img src="finale.png" alt="" onerror="this.remove()"></div>
     <div id="rvmbox" role="dialog" aria-modal="true" aria-label="Contenuto segreto"><div class="scr"><button id="rvmclose" type="button" aria-label="Chiudi">×</button><span class="lab">RVM · CONTENUTO SEGRETO</span><video id="rvmv" controls playsinline preload="none"></video></div></div>
     
+  <div class="wa"><p>Per le urgenze vere:</p><button type="button" class="map wabtn" data-w="m">💬 Scrivi a Marti</button><button type="button" class="map wabtn" data-w="a">💬 Scrivi ad Ale</button></div>
   </section>
 </main>
 
@@ -706,6 +708,8 @@ function noMaria(fromEnv){nmT.forEach(clearTimeout);nmT=[];
   L.forEach((t,i)=>nmT.push(setTimeout(()=>{if(pic){const b=$('iob');b.innerHTML=fmt(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}else if(fromEnv)$('joke').textContent=t;},i*2300)));
   if(fromEnv)nmT.push(setTimeout(openEnv,L.length*2300+300));}
 $('nope').addEventListener('click',()=>noMaria(true));
+/* WhatsApp: il numero si compone solo al tocco */
+document.addEventListener('click',e=>{const b=e.target.closest('.wabtn');if(!b)return;const P={m:['41','76','271','38','91'],a:['41','76','712','90','97']}[b.dataset.w];if(P)location.href='https://wa.me/'+P.join('');});
 {const s=$('stk'),g=$('stkgo');const upd=()=>{g.hidden=s.scrollLeft+s.clientWidth>=s.scrollWidth-6;};
  g.addEventListener('click',()=>{s.scrollBy({left:Math.max(140,s.clientWidth*.7),behavior:'smooth'});});s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,500);}
 document.addEventListener('click',e=>{const a=e.target.closest('#navnope');if(a){e.preventDefault();noMaria(false);}});
@@ -757,7 +761,8 @@ function buildCh(){const L=clipList();chList=[{n:19,t:'on'},{n:20,t:'bed'}];
   const nums=CHN.filter(x=>x!==9);rest.forEach((s,i)=>chList.push({n:nums[i]||80+i,t:'clip',src:s,off:(i*137+41)%997}));chList.sort((a,b)=>a.n-b.n);}
 function seqSave(){const v=$('clipv');if(v.dataset.src&&OLD.includes(v.dataset.src))seqPos[v.dataset.src]=v.ended?0:v.currentTime;}
 function chBy(n){return chList.find(c=>c.n===n)||chList.find(c=>c.n===19);}
-function showCh(n,auto){buildCh();const c=chBy(n);chCur=c.n;clearTimeout(loopT);tuneT.forEach(clearTimeout);tuneT=[];
+let lastAct=Date.now();
+function showCh(n,auto){lastAct=Date.now();buildCh();const c=chBy(n);chCur=c.n;clearTimeout(loopT);tuneT.forEach(clearTimeout);tuneT=[];
   const v=$('clipv');seqSave();try{v.pause();}catch(e){}
   if(!muted&&!rvmOn&&!tvAway&&song.paused)song.play().catch(()=>{});
   st0('off static',null,'CH '+c.n);if(!muted)hiss(220);
@@ -781,7 +786,8 @@ function chStep(d){unlockV();buildCh();if(!scr.classList.contains('on')&&!scr.da
   autoOn=false;clearTimeout(resumeT);resumeT=setTimeout(()=>{autoOn=true;clearTimeout(loopT);loopT=setTimeout(autoNext,1000);},60000);
   showCh(c.n,false);}
 function tvLoop(){clearTimeout(loopT);tvLoop._started=true;autoOn=true;firstAuto=true;buildCh();chCur=19;loopT=setTimeout(autoNext,15000);}
-tvLoop._toClip=()=>{autoOn=true;autoNext();};tvLoop._toPhoto=()=>{autoOn=true;showCh(19,true);};
+tvLoop._toClip=()=>{autoOn=true;autoNext();};
+setInterval(()=>{if(tvLoop._started&&autoOn&&!tvAway&&!rvmOn&&Date.now()-lastAct>40000){lastAct=Date.now();autoNext();}},3000);tvLoop._toPhoto=()=>{autoOn=true;showCh(19,true);};
 let st0=()=>{};
 function tune(){
   tuneT.forEach(clearTimeout);tuneT=[];clearTimeout(loopT);try{$('clipv').pause();}catch(e){}cancelAnimationFrame(nRaf);nRaf=0;
@@ -803,8 +809,7 @@ $('mute').addEventListener('click',()=>{unlockV();setMuted(!muted);});
 /* la sigla suona solo quando la TV è sullo schermo */
 let tvAway=false;
 let rvmOn=false;
-function tvBack(){if(rvmOn||tvAway)return;const v=$('clipv');v.muted=muted;
-  if(scr.classList.contains('on')||scr.dataset.ch==='clip'){if(scr.dataset.ch==='clip'){st0('on',null,'CH 19');}duck(1);if(!muted&&song.paused)song.play().catch(()=>{});clearTimeout(loopT);loopT=setTimeout(()=>{tvLoop._toClip&&tvLoop._toClip();},5000);}}
+function tvBack(){if(rvmOn||tvAway)return;const v=$('clipv');v.muted=muted;if(!muted&&song.paused&&tvLoop._started)song.play().catch(()=>{});duck(chBy&&chList.length&&chBy(chCur).t==='clip'?.18:1);if(autoOn&&tvLoop._started){clearTimeout(loopT);loopT=setTimeout(autoNext,4000);}else if(!autoOn){try{if(scr.dataset.ch==='clip')v.play().catch(()=>{});}catch(e){}}}
 function tvLeave(){const v=$('clipv');clearTimeout(loopT);try{v.pause();}catch(e){}
   if(rvmOn){song.pause();return;}
   duck(.07);if(!muted&&song.paused&&(scr.classList.contains('on')||scr.dataset.ch==='clip'))song.play().catch(()=>{});}
@@ -1202,7 +1207,7 @@ const LINES=['«Che barba, che noia…»','«…che noia, che barba…»','«…
 let li=0;
 {const box=$('rvmbox'),v=$('rvmv');
  const close=()=>{v.pause();box.classList.remove('show');document.dispatchEvent(new Event('rvm:close'));};
- $('rvm').addEventListener('click',()=>{document.dispatchEvent(new Event('rvm:open'));if(!v.src)v.src='rvm.mp4';box.classList.add('show');v.currentTime=0;v.play().catch(()=>{});});
+ $('rvm').addEventListener('click',()=>{document.dispatchEvent(new Event('rvm:open'));if(!v.src)v.src='rvm.mp4';box.classList.add('show');v.currentTime=0;v.muted=false;v.volume=1;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});});
  $('rvmclose').addEventListener('click',close);v.addEventListener('error',()=>{const l=box.querySelector('.lab');if(l)l.textContent='RVM · video non trovato (manca rvm.mp4)';});
  box.addEventListener('click',e=>{if(e.target===box)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('show'))close();});}
