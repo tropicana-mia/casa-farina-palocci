@@ -233,7 +233,7 @@ header::after{content:"";position:absolute;z-index:-1;right:-30px;top:120px;widt
 @keyframes mshake{25%{transform:translate(-6px,3px)}75%{transform:translate(6px,-3px)}}
 .board{margin-top:18px;padding:16px;border:3px solid var(--ink);border-radius:14px;background:var(--cream)}
 .board h3{margin:0 0 8px;font-size:16px;font-weight:400}
-.board ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.board ol{margin:0;padding:0 4px 0 0;list-style:none;display:grid;gap:6px;max-height:430px;overflow-y:auto;overscroll-behavior:contain}
 .board li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:#fff;border:2px solid var(--ink)}
 .board li.me{background:var(--mustard)}
 .board li .pos{font-family:"Press Start 2P",monospace;font-size:11px}
@@ -1209,10 +1209,12 @@ function renderBoard(list){
   const ol=$('board');ol.replaceChildren();
   if(!list.length){const li=document.createElement('li');li.className='empty';li.textContent='Ancora nessun punteggio.';ol.append(li);return;}
   const medal=['🥇','🥈','🥉'];
-  list.slice(0,10).forEach((r,i)=>{const li=document.createElement('li');if(myName&&r.n.toLowerCase()===myName.toLowerCase())li.className='me';
+  const G=[];list.slice(0,50).forEach(r=>{const k=r.p+'/'+r.tot;const g=G.find(x=>x.k===k);if(g)g.n.push(r.n);else G.push({k,p:r.p,tot:r.tot,n:[r.n]});});
+  G.sort((x,y)=>(y.p/y.tot)-(x.p/x.tot)||y.p-x.p);
+  G.forEach((g,i)=>{const li=document.createElement('li');if(myName&&g.n.some(n=>n.toLowerCase()===myName.toLowerCase()))li.className='me';
     const a=document.createElement('span');a.className='pos';a.textContent=medal[i]||(i+1)+'.';
-    const b=document.createElement('span');b.className='nm';b.textContent=r.n;
-    const c=document.createElement('span');c.className='pt';c.textContent=r.p+'/'+r.tot;li.append(a,b,c);ol.append(li);});
+    const b=document.createElement('span');b.className='nm';b.textContent=g.n.join(', ');
+    const c=document.createElement('span');c.className='pt';c.textContent=g.k;li.append(a,b,c);ol.append(li);});
 }
 function localBoard(){let l=[];try{l=JSON.parse(get(LSB)||'[]')}catch(e){}const best={};l.forEach(r=>{const k=r.n.toLowerCase();if(!best[k]||r.p>best[k].p)best[k]=r;});return Object.values(best).sort((a,b)=>b.p-a.p||a.t-b.t);}
 async function loadBoard(){
