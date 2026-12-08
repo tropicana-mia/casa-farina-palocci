@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#3ee0b5">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Press+Start+2P&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -289,7 +290,7 @@ header::after{content:"";position:absolute;z-index:-1;right:-30px;top:120px;widt
     <div class="env" id="env">
 <button type="button" class="seal" id="seal" aria-label="Apri la busta"></button>
 <div id="joke" role="status"></div>
-<div class="invito" id="invito" aria-live="polite"><span class="inv1">C'è BOOSTA per te!</span><span class="inv2">19 dicembre<br>ore 14:30</span><span class="inv3">Marti non voleva venire.<br>Ale non trovava la strada.<br>Ci vediamo lì.</span><span class="inv4">Tocca per andare avanti ▶</span></div>
+<div class="invito" id="invito" aria-live="polite"><span class="inv1">C'è BOOSTA per te!</span><span class="inv2">19 dicembre<br>ore 14:15</span><span class="inv3">Marti non voleva venire.<br>Ale non trovava la strada.<br>Ci vediamo lì.</span><span class="inv4">Tocca per andare avanti ▶</span></div>
       <svg viewBox="0 0 300 200">
         <rect x="6" y="6" width="288" height="188" rx="10" fill="#ffffff" stroke="#2b2140" stroke-width="4"/>
         <g class="letter"><rect x="30" y="30" width="240" height="150" rx="6" fill="#fff" stroke="#2b2140" stroke-width="3"/>
@@ -430,19 +431,20 @@ main{max-width:640px;margin:0 auto;padding:14px max(5vw,18px) 48px;display:grid;
 <main>
   <section class="ep" id="si">
     <span class="epico" data-sprite="icoSi" data-scale="7" aria-hidden="true"></span>
-    <span class="tag lab">PUNTATA 1 · ORE 14:30</span>
+    <span class="tag lab">PUNTATA 1 · ORE 14:15</span>
     <h2>Il Sì… forse?</h2>
-    <div class="when">Sabato 19 dicembre<br>ore 14:30</div>
+    <div class="when">Sabato 19 dicembre<br>ore 14:15</div>
     <p><strong>Villa Litta Modigliani</strong><br>Viale Affori 21, Milano</p>
-    <p>Entrate nel parco e seguite gli sposi verso la sala. Arrivate con un po' di anticipo: la puntata comincia puntuale.</p>
+    <p>Entrate nel parco e dirigetevi verso l’unica villa che c’è. Arrivate con un po’ di anticipo, così da trovare parcheggio e godervi la puntata fin dalla sigla: alle 14:15 si va in onda!</p>
     <a class="map" href="https://www.google.com/maps/search/?api=1&query=Villa+Litta+Modigliani+Viale+Affori+21+Milano">📍 Apri la mappa</a>
-    <div class="aside">🚫 Niente riso, petali o coriandoli: il parco è pubblico e il Comune è più severo di Sandra.</div>
+    <div class="aside">🚫 Niente riso, petali o coriandoli: il parco è pubblico e il Comune è più severo di un doganiere svizzero.</div>
   </section>
 
   <section class="ep" id="viaggio">
     <span class="epico" data-sprite="icoViaggio" data-scale="6" aria-hidden="true"></span>
     <span class="tag lab">PUNTATA 2 · SI VA AL LAGO</span>
     <h2>Seguite il navigatore, non Ale</h2>
+    <div class="when">Ranco, la Saint-Tropez delle Prealpi lombarde</div>
     <p>Da Milano si va sul Lago Maggiore:<br><span style="white-space:nowrap">circa <strong>un'ora di strada</strong>.</span></p>
     <div class="timeline">
       <b>~15:30</b><span>Si parte da Villa Litta verso Ranco</span>
@@ -456,18 +458,18 @@ main{max-width:640px;margin:0 auto;padding:14px max(5vw,18px) 48px;display:grid;
   <section class="ep" id="cena">
     <span class="epico" data-sprite="icoCena" data-scale="5" aria-hidden="true"></span>
     <span class="tag lab">PUNTATA 3 · CENA A RANCO</span>
-    <h2>Finalmente si mangia</h2>
+    <h2>L’amore passa, l’appetito resta</h2>
     <div class="when">ore 19:30</div>
     <p><strong>Il Sole di Ranco</strong> · la veranda sul lago, tutta per noi<br>Piazza Venezia 5, Ranco (VA)</p>
     <a class="map" href="https://www.google.com/maps/search/?api=1&query=Il+Sole+di+Ranco+Piazza+Venezia+5+Ranco">📍 Apri la mappa</a>
-    <div class="aside">🍫 Attenzione: Marti conterà quello che c'è nel vostro piatto. E ha degli snack nelle tasche della giacca, nel caso.</div>
+    <div class="aside">🍫 Attenzione: Marti sarà invidiosa delle vostre porzioni. Non preoccupatevi, ha una scorta di snack nascosta nelle tasche.</div>
   </section>
 
   <section class="ep" id="guardaroba">
     <span class="epico" data-sprite="icoGuard" data-scale="5" aria-hidden="true"></span>
     <span class="tag lab">DRESS CODE</span>
-    <h2>L'abito fa il monaco</h2>
-    <div class="when">Come as you are</div>
+    <h2>Il Met Gala dei laghi</h2>
+    <div class="when">Come as you are.</div>
     <p>Venite come siete. Niente pressioni, niente tacchi obbligatori, niente cravatte forzate. L'unica regola: stare comodi. Marti sarà scomoda lo stesso, e chiederà di cambiare posto.</p>
     <button type="button" class="dino" id="dino" aria-label="Ale travestito da dinosauro"><span data-sprite="aleDino" data-scale="6"></span><small>Ale ha capito male il dress code.</small></button>
   </section>
@@ -562,8 +564,8 @@ main{max-width:640px;margin:0 auto;padding:14px max(5vw,18px) 48px;display:grid;
   <section class="ep" id="quiz">
     <span class="epico" data-sprite="icoQuiz" data-scale="6" aria-hidden="true"></span>
     <span class="tag lab">GIOCO A PREMI · QUIZ</span>
-    <h2>Chi è stato?</h2>
-    <p>Indovina chi dei due. Nessun premio, solo la gloria.</p>
+    <h2>Indovina Chi?</h2>
+    <p>Nessun premio, solo la gloria.</p>
     <div id="qs"></div>
     <div id="score" role="status"></div>
     <div style="text-align:center;margin-top:12px"><button id="qreset" class="map">🔄 Rifai il quiz</button></div>
@@ -590,17 +592,17 @@ form.send textarea{min-height:80px;resize:vertical}
   <section class="ep" id="rissa">
     <span class="tag lab">VIDEOGIOCO</span>
     <h2>Lite in Salotto</h2>
-    <p>Scegli chi sei e <b>pigia forte forte!</b><br>3 round per far vincere… chi? <i>Tanto vince sempre Marti.</i></p>
+    <p>Scegli chi sei e <b>sfoga la tua Loredana!</b><br>3 round per far vincere… chi? <i>Tanto vince sempre Marti.</i></p>
     <div class="pick" id="pick">
-      <button type="button" data-me="marti"><span data-sprite="marti" data-scale="3"></span>Gioco con Marti<small class="roast">Manda sonde su Marte, ma cerca YouTube su Google. Riempie le tasche di snack e torna dalla Thailandia con le formiche. Non voleva venire al suo matrimonio. Eccola.</small></button>
-      <button type="button" data-me="ale"><span data-sprite="ale" data-scale="3"></span>Gioco con Ale<small class="roast">Si pettina da Liam Gallagher, si sveglia da Dario Argento. Parcheggia come il camion della Coca-Cola di Babbo Natale. Dopo le 21 diventa Casper.</small></button>
+      <button type="button" data-me="marti"><span data-sprite="marti" data-scale="3"></span>Vinci con Marti</button>
+      <button type="button" data-me="ale"><span data-sprite="ale" data-scale="3"></span>Gioca con Ale</button>
     </div>
     <div class="arena" id="arena" hidden>
       <div class="rdots" id="rdots" aria-label="Round"></div>
       <div class="bars"><div class="bar"><b id="n1">MARTI</b><i><s id="hp1"></s></i><u class="rw" id="w1"></u><div class="sup" id="supb"><s id="sup"></s><span class="px">SUPER</span></div></div><div class="vs2 px">VS</div><div class="bar r"><b id="n2">ALE</b><i><s id="hp2"></s></i><u class="rw" id="w2"></u></div></div>
       <div class="ring"><div class="ftr" id="f1"></div><div class="pow px" id="pow"></div><div class="ftr flip" id="f2"></div></div>
       <div class="ann px" id="ann">ROUND 1</div><div class="timer px" id="tmr"></div><div class="ko" id="ko">K.O.!</div><div class="supertxt" id="supt">SUPER MOSSA!!</div>
-      <button type="button" class="punch" id="punch">PICCHIA! 👊</button>
+      <button type="button" class="punch" id="punch">LITIGA! 🗯️</button>
     </div>
   </section>
 
@@ -656,7 +658,7 @@ form.send textarea{min-height:80px;resize:vertical}
     <div class="bubble" id="bubble" role="status">…</div>
     <div class="finwrap" id="fin" aria-live="polite"><span class="tenerini">BACI STELLARI! ✨</span><button class="rvm" id="rvm" type="button">Mandiamo l'RVM! 📼<small>▶ CONTENUTO SEGRETO</small></button><img src="finale.png" alt="" onerror="this.remove()"></div>
     <div id="rvmbox" role="dialog" aria-modal="true" aria-label="Contenuto segreto"><div class="scr"><button id="rvmclose" type="button" aria-label="Chiudi">×</button><span class="lab">RVM · CONTENUTO SEGRETO</span><video id="rvmv" controls playsinline preload="none"></video></div></div>
-    <p class="contacts">📞 Il giorno del matrimonio, per la cerimonia: ufficio matrimoni di Villa Litta <a href="tel:+390288458757">02 884 58757</a></p>
+    
   </section>
 </main>
 
@@ -722,7 +724,7 @@ const scr=$('scr'),noise=$('noise'),osd=$('osd'),nctx=noise.getContext('2d');
 let nRaf=0,tuneT=[],muted=false;
 let clipOK=false;
 /* video della TV: zapping1..4.mp4 (uno dopo l'altro) oppure zapping.mp4 */
-const CLIPS=['zapping1.mp4','zapping2.mp4','zapping3.mp4','zapping4.mp4','zapping.mp4'];const avail=[];
+const CLIPS=[...Array.from({length:10},(_,i)=>'zapping'+(i+1)+'.mp4'),'zapping.mp4'];const avail=[];
 const clipList=()=>avail.filter(Boolean);
 function hasClip(){const v=$('clipv');return clipList().length>0&&!v.error&&v.readyState>=1;}
 function setClip(s){const v=$('clipv');if(v.dataset.src===s)return;v.dataset.src=s;v.src=s;v.load();}
@@ -968,12 +970,12 @@ function hearts(x,y,n){
    d.innerHTML=S[i%S.length](C[i%C.length]).replace(/id="cl"/,`id="cl${i}"`).replace(/url\(#cl\)/,`url(#cl${i})`);d.style.transform=`rotate(${(i%2?1:-1)*(8+i*3%14)}deg)`;ep.append(d);});}
 /* QUIZ */
 const QS=[
- ['Chi si pettina convinto di essere Liam Gallagher nel \'95, ma allo specchio si ritrova Dario Argento?','Ale','Il ciuffo è Britpop, il risultato è horror.'],
+ ['Chi vorrebbe avere la pettinatura di Liam Gallagher nel \'95, ma si ritrova con quella di Dario Argento?','Ale','Il ciuffo è Britpop, il risultato è horror.'],
  ['Chi dice "ti mangio la testa" come forma di affetto?','Marti','Le sue metafore sono atroci. E sincere.'],
  ['Chi riesce a trasformare l\'acquisto di uno spazzolino da denti in una ricerca di mercato?','Ale','Il sì l\'ha detto. Dopo aver confrontato tre preventivi.'],
  ['Chi, a una certa ora della sera, inizia a sbadigliare e a perdere colore, trasformandosi nel fantasma di Casper?','Ale','Se diventa bianco anche la sera del 19, è tutto normale.','ghost',['aleGhost',['BUUUH!!','BUUUUUH!!']]],
- ['Chi ha battuto le mani per farsi largo tra i turisti in ascensore, come con i piccioni in Piazza Duomo?','Marti','Metodo testato. Funziona anche con gli invitati al buffet.'],
- ['Chi, per parcheggiare una macchina, fa manovra come se fosse al volante del camion della Coca-Cola di Babbo Natale?','Ale','Lasciategli spazio. Tanto spazio.'],
+ ['Chi, al grido di «Sciò! Sciò!», ha battuto le mani per farsi largo tra i turisti in ascensore, come se fossero piccioni in Piazza Duomo?','Marti','Metodo testato. Funziona anche con gli invitati al buffet.'],
+ ['Chi, per parcheggiare una macchina, impiega più manovre dello Space Shuttle per agganciarsi alla stazione spaziale?','Ale','Lasciategli spazio. Tanto spazio.'],
  ['Chi, in viaggio in Thailandia, per paura di morire di fame ha fatto scorta di snack nelle tasche, per poi ritrovarsi ricoperta di formiche?','Marti','In caso di carestia, cercate lei. Ma controllate le tasche.','',['martiPizza',['GNAM!!','SLURP!!']]],
  ['Chi riesce a lamentarsi anche di una bella giornata?','Entrambi','Due voci, un solo coro di lamentele.'],
  ['Chi ha concimato la Baia dei Porci, facendoci fermare nel nulla perché non riusciva ad aspettare?','Ale','Rivoluzione cubana, emergenza Farina.'],
@@ -1103,7 +1105,7 @@ const ARENA_BG={ale:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/
  let waitNext=false;
  function arenaOn(){const a=$('arena');if(a.hidden)return false;const r=a.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60;}
  function newGame(){waitNext=false;round=1;w1=0;w2=0;res=[];over=false;setup();$('arena').hidden=false;newRound();}
- function newRound(){hp1=100;hp2=100;on=false;sup=0;taps=[];['f1','f2'].forEach(i=>$(i).classList.remove('super','fly','fall','hurt'));hitN=0;draw();const a=$('ann');a.textContent='ROUND '+round;$('punch').textContent='PICCHIA! 👊';
+ function newRound(){hp1=100;hp2=100;on=false;sup=0;taps=[];['f1','f2'].forEach(i=>$(i).classList.remove('super','fly','fall','hurt'));hitN=0;draw();const a=$('ann');a.textContent='ROUND '+round;$('punch').textContent='LITIGA! 🗯️';
    setTimeout(()=>{a.textContent='VIA!!';on=true;clearInterval(cpuT);let t=ROUND_T;const tm=$('tmr');tm.textContent=t.toFixed(1);tm.classList.remove('hurry');
    cpuT=setInterval(()=>{if(!on)return;t=Math.max(0,t-.1);tm.textContent=t.toFixed(1);tm.classList.toggle('hurry',t<=3);if(t<=0){if(hitN===0){on=false;clearInterval(cpuT);over=true;res=[];draw();$('ann').textContent='PARTITA IN PAUSA';$('tmr').textContent='';$('punch').textContent='RICOMINCIA ▶';return;}hp1=0;draw();endRound(false);}},100);},1100);}
  function anim(atk,def){if(atk.dataset.busy){def.classList.add('hurt');setTimeout(()=>def.classList.remove('hurt'),120);return atk.dataset.busy;}
@@ -1160,7 +1162,7 @@ function renderBoard(list){
 function localBoard(){let l=[];try{l=JSON.parse(get(LSB)||'[]')}catch(e){}const best={};l.forEach(r=>{const k=r.n.toLowerCase();if(!best[k]||r.p>best[k].p)best[k]=r;});return Object.values(best).sort((a,b)=>b.p-a.p||a.t-b.t);}
 async function loadBoard(){
   if(!live){renderBoard(localBoard());return;}
-  try{const r=await fetch(API+'?q=classifica&t='+Date.now());const l=await r.json();if(Array.isArray(l))renderBoard(l);}catch(e){live=false;demoNote();renderBoard(localBoard());}
+  try{const r=await fetch(API+'?q=classifica&t='+Date.now());const l=await r.json();if(Array.isArray(l))renderBoard(l.filter(x=>x&&x.n&&typeof x.p==='number'&&typeof x.tot==='number'));}catch(e){live=false;demoNote();renderBoard(localBoard());}
 }
 async function saveScore(p,tot){
   const n=$('hsname').value.trim(),code=$('hscode').value.trim(),st=$('hsmsg');if(!n)return;
