@@ -753,7 +753,7 @@ function hiss(ms){try{ac=ac||new (window.AudioContext||window.webkitAudioContext
 let loopT=0;
 /* CANALI VERI: ogni video è un canale fisso, in "diretta"; CH 19 = noi */
 const CHN=[3,5,7,9,12,15,21,24,27,33,36,41,44,48,52,57,61,66,72,77];
-let chList=[],chCur=19,autoOn=true,resumeT=0,firstAuto=true;
+let blobOn=false,blobT=0;let chList=[],chCur=19,autoOn=true,resumeT=0,firstAuto=true;
 const SEQ={9:['zapping1.mp4','zapping2.mp4'],19.5:['home1.mp4','home2.mp4','home3.mp4','home4.mp4'],33:['film1.mp4','film2.mp4']};const OLD=[].concat(...Object.values(SEQ));const seqI={9:0,19.5:0,33:0};const seqPos={};let autoSeq=0;
 function buildCh(){const L=clipList();chList=[{n:19,t:'on'},{n:20,t:'bed'}];
   const rest=L.filter(s=>!OLD.includes(s));
@@ -766,7 +766,7 @@ function showCh(n,auto){lastAct=Date.now();buildCh();const c=chBy(n);chCur=c.n;c
   const v=$('clipv');seqSave();try{v.pause();}catch(e){}
   if(!muted&&!rvmOn&&!tvAway&&song.paused)song.play().catch(()=>{});
   st0('off static',null,chT(c.n));if(!muted)hiss(220);
-  const after=()=>{if(!auto||!autoOn)return;loopT=setTimeout(autoNext,c.t==='seq'?(c.n===19.5?30000:10000):c.t==='clip'?30000:(firstAuto?15000:6000));firstAuto=false;};
+  const after=()=>{if(!auto||!autoOn||blobOn)return;loopT=setTimeout(autoNext,c.t==='seq'?(c.n===19.5?30000:10000):c.t==='clip'?30000:(firstAuto?15000:6000));firstAuto=false;};
   tuneT.push(setTimeout(()=>{
     if(c.t==='on'){st0('on',null,'CH 19');duck(1);after();return;}
     if(c.t==='bed'){const ni=$('noiimg');if(ni&&!ni.src&&$('bed'))ni.src=$('bed').src;st0('off','noi',chT(c.n));duck(1);after();return;}
@@ -776,12 +776,20 @@ function showCh(n,auto){lastAct=Date.now();buildCh();const c=chBy(n);chCur=c.n;c
     const go=()=>{try{const d=v.duration||0;if(d>2)v.currentTime=((Date.now()/1000)+c.off)%d;}catch(e){}
       v.loop=true;st0('off','clip',chT(c.n));duck(.18);v.muted=muted||tvAway;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});after();};
     if(v.dataset.src!==c.src){setClip(c.src);v.addEventListener('loadedmetadata',go,{once:true});}else go();},300));}
-function autoNext(){if(tvAway||rvmOn||!autoOn)return;buildCh();const clips=chList.filter(c=>c.t==='clip');
+function autoNext(){if(tvAway||rvmOn||!autoOn||blobOn)return;buildCh();const clips=chList.filter(c=>c.t==='clip');
   if(chBy(chCur).t!=='on'&&chBy(chCur).t!=='bed'){showCh(19,true);return;}
-  const seqs=chList.filter(c=>c.t==='seq');if(seqs.length){const P=[19.5,9,19.5,33].filter(n=>seqs.some(c=>c.n===n));const o=P.length?P:seqs.map(c=>c.n);showCh(o[(autoSeq++)%o.length],true);return;}
+  const seqs=chList.filter(c=>c.t==='seq');if(seqs.length){const P=[19.5,'B',9,19.5,'B',33].filter(n=>n==='B'||seqs.some(c=>c.n===n));const o=P.length?P:seqs.map(c=>c.n);const nx=o[(autoSeq++)%o.length];if(nx==='B'){blobBurst();return;}showCh(nx,true);return;}
   if(!clips.length){return;}
   let c;do{c=clips[Math.random()*clips.length|0];}while(clips.length>1&&c.n===tvLoop._last);tvLoop._last=c.n;showCh(c.n,true);}
-function chStep(d){unlockV();buildCh();if(!scr.classList.contains('on')&&!scr.dataset.ch&&!tvLoop._started){tune();return;}
+function blobBurst(){buildCh();const home=chList.find(c=>c.n===19.5);const oth=chList.filter(c=>c.t==='clip'||(c.t==='seq'&&c.n!==19.5));
+  if(!home||!oth.length){showCh(19.5,true);return;}
+  blobOn=true;let k=0,last=-1;const N=8+(Math.random()*5|0);
+  const step=()=>{if(!blobOn)return;if(!autoOn||tvAway||rvmOn){blobOn=false;return;}
+    if(k>=N){blobOn=false;showCh(19,true);return;}
+    let n;if(k%2===0)n=19.5;else{let c;do{c=oth[Math.random()*oth.length|0];}while(oth.length>1&&c.n===last);last=c.n;n=c.n;}
+    k++;showCh(n,true);blobT=setTimeout(step,2600+Math.random()*2600);};
+  step();}
+function chStep(d){blobOn=false;clearTimeout(blobT);unlockV();buildCh();if(!scr.classList.contains('on')&&!scr.dataset.ch&&!tvLoop._started){tune();return;}
   const k=chList.findIndex(c=>c.n===chCur);const c=chList[(k+d+chList.length)%chList.length];
   autoOn=false;clearTimeout(resumeT);resumeT=setTimeout(()=>{autoOn=true;clearTimeout(loopT);loopT=setTimeout(autoNext,1000);},60000);
   showCh(c.n,false);}
