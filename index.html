@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#3ee0b5">
+<meta name="build" content="20261208093550">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Press+Start+2P&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
@@ -1209,12 +1210,10 @@ function renderBoard(list){
   const ol=$('board');ol.replaceChildren();
   if(!list.length){const li=document.createElement('li');li.className='empty';li.textContent='Ancora nessun punteggio.';ol.append(li);return;}
   const medal=['🥇','🥈','🥉'];
-  const G=[];list.slice(0,50).forEach(r=>{const k=r.p+'/'+r.tot;const g=G.find(x=>x.k===k);if(g)g.n.push(r.n);else G.push({k,p:r.p,tot:r.tot,n:[r.n]});});
-  G.sort((x,y)=>(y.p/y.tot)-(x.p/x.tot)||y.p-x.p);
-  G.forEach((g,i)=>{const li=document.createElement('li');if(myName&&g.n.some(n=>n.toLowerCase()===myName.toLowerCase()))li.className='me';
+  list.slice(0,50).forEach((r,i)=>{const li=document.createElement('li');if(myName&&r.n.toLowerCase()===myName.toLowerCase())li.className='me';
     const a=document.createElement('span');a.className='pos';a.textContent=medal[i]||(i+1)+'.';
-    const b=document.createElement('span');b.className='nm';b.textContent=g.n.join(', ');
-    const c=document.createElement('span');c.className='pt';c.textContent=g.k;li.append(a,b,c);ol.append(li);});
+    const b=document.createElement('span');b.className='nm';b.textContent=r.n;
+    const c=document.createElement('span');c.className='pt';c.textContent=r.p+'/'+r.tot;li.append(a,b,c);ol.append(li);});
 }
 function localBoard(){let l=[];try{l=JSON.parse(get(LSB)||'[]')}catch(e){}const best={};l.forEach(r=>{const k=r.n.toLowerCase();if(!best[k]||r.p>best[k].p)best[k]=r;});return Object.values(best).sort((a,b)=>b.p-a.p||a.t-b.t);}
 async function loadBoard(){
@@ -1252,6 +1251,17 @@ $('bed').addEventListener('click',bedTap);
    else if(!vis&&autoT){clearInterval(autoT);autoT=0;}},{threshold:.45}).observe($('bed'));}
 $('bed').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bedTap();}});
 }
+
+/* aggiornamento automatico: se su GitHub c'è una versione nuova, l'app si ricarica da sola */
+(()=>{const cur=(document.querySelector('meta[name=build]')||{}).content||'';if(!cur)return;let busy=false,last=0;
+ const check=async()=>{if(busy||Date.now()-last<20000)return;busy=true;last=Date.now();
+  try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();
+   const m=t.match(/<meta name="build" content="([^"]+)"/);const nb=m&&m[1];
+   if(nb&&nb>cur){let done='';try{done=sessionStorage.getItem('rl')||'';}catch(_){}
+    const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA/.test(ae.tagName))return;
+    if(done!==nb){try{sessionStorage.setItem('rl',nb);}catch(_){}location.reload();}}}catch(_){}finally{busy=false;}};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+ addEventListener('pageshow',e=>{if(e.persisted)check();});setTimeout(check,4000);setInterval(check,10*60000);})();
 </script>
 </body>
 </html>
