@@ -55,10 +55,10 @@ html{overflow-x:hidden}html,body{overflow-x:clip;max-width:100%}body{overscroll-
 .sndbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 #intro.opened .stage{position:fixed;left:0;right:0;top:190px;margin:0!important;display:flex;justify-content:space-between;align-items:flex-end;padding:0 max(4px,calc(50vw - 240px));pointer-events:none;z-index:3}
 #intro.opened .stage .float{display:none}
-#intro.opened .stage>span:first-child{animation:goL .7s cubic-bezier(.2,1.4,.4,1) both}
-#intro.opened .stage>span:last-child{animation:goR .7s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes goL{from{transform:translateX(calc(50vw - 80px))}to{transform:none}}
-@keyframes goR{from{transform:translateX(calc(80px - 50vw))}to{transform:none}}
+#intro.opened .stage>span:first-child{animation:goL 1.7s cubic-bezier(.3,1.1,.4,1) both}
+#intro.opened .stage>span:last-child{animation:goR 1.7s cubic-bezier(.3,1.1,.4,1) .08s both}
+@keyframes goL{0%{opacity:0;transform:translate(min(calc(50vw - 36px),215px),30px) scale(.25)}30%{opacity:1;transform:translate(min(calc(50vw - 36px),215px),-95px) scale(1.12)}50%{transform:translate(min(calc(50vw - 36px),215px),-80px) scale(1)}100%{opacity:1;transform:none}}
+@keyframes goR{0%{opacity:0;transform:translate(max(calc(36px - 50vw),-215px),30px) scale(.25)}30%{opacity:1;transform:translate(max(calc(36px - 50vw),-215px),-95px) scale(1.12)}50%{transform:translate(max(calc(36px - 50vw),-215px),-80px) scale(1)}100%{opacity:1;transform:none}}
 
 @media (max-width:520px){
  main{padding:12px 26px 90px 14px;gap:30px}
@@ -79,6 +79,7 @@ html{overflow-x:hidden}html,body{overflow-x:clip;max-width:100%}body{overscroll-
 @keyframes ioesco{0%{transform:translate(-50%,110%)}6%{transform:translate(-50%,0)}93%{transform:translate(-50%,0) rotate(-2deg)}100%{transform:translate(-50%,110%)}}
 #ioesco .iob.pop{animation:iobpop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes iobpop{from{transform:rotate(-4deg) scale(.6)}to{transform:rotate(-4deg) scale(1)}}
 .ch-noi{background:#000}.ch-noi img{width:100%;height:100%;object-fit:cover;display:block}
+.nmtoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:86vw;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;font:900 16px/1.25 CooperBlk,Georgia,serif;box-shadow:4px 4px 0 var(--ink);text-align:center}
 #ioesco .iob span{display:block;white-space:nowrap}
 #seal{position:absolute;left:50%;top:56%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:4;padding:0}
 #seal::after{content:"";position:absolute;inset:24%;border-radius:50%;border:4px solid var(--rose);box-shadow:0 0 0 2px #fff;animation:sealp 1.3s ease-out infinite}
@@ -176,6 +177,8 @@ header::after{content:"";position:absolute;z-index:-1;right:-30px;top:120px;widt
 .invito .inv1{font-size:clamp(22px,6.5vw,34px);color:var(--rose)}
 .invito .inv2{font-size:clamp(28px,8vw,46px);color:#ffb3cf;transform:rotate(-4deg);animation:tbeat2 1s ease-in-out infinite;margin-top:6px}
 @keyframes tbeat2{50%{transform:rotate(-4deg) scale(1.1)}}
+.env .eh{position:absolute;left:50%;top:42%;z-index:5;margin:-8px 0 0 -8px;background-size:100% 100%;image-rendering:pixelated;pointer-events:none;opacity:0;animation:ehUp 2.4s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes ehUp{0%{opacity:0;transform:translate(0,10px) scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.15)}}
 .env.open + h1,.env.open ~ p{opacity:.0}
 .flap{transform-origin:50% 0;transition:transform .7s}
 .open .flap{transform:scaleY(-1)}
@@ -286,7 +289,7 @@ header::after{content:"";position:absolute;z-index:-1;right:-30px;top:120px;widt
     <button class="map" id="winx" type="button">🔁 Rivincita</button>
   </div>
 </div>
-<div id="ioesco" aria-hidden="true"><div class="iob" id="iob"></div><img src="ioesco.png" alt="" onerror="this.parentNode.remove()"></div>
+<div id="ioesco" aria-hidden="true"><div class="iob" id="iob"></div><img src="ioesco.png" alt="" loading="eager" onerror="this.parentNode.remove()"></div>
 <div id="intro" role="dialog" aria-label="Busta d'invito">
   <div>
     <div class="env" id="env">
@@ -644,6 +647,8 @@ form.send textarea{min-height:80px;resize:vertical}
 @keyframes rvmpulse{50%{transform:scale(1.08);box-shadow:5px 5px 0 var(--ink),0 0 0 6px rgba(255,90,140,.25)}}
 .tvhint{position:relative;z-index:1;width:fit-content;margin:12px auto 0;padding:4px 12px;border-radius:999px;background:var(--cream);text-align:center;font:800 13px/1.3 system-ui,sans-serif;color:var(--ink);animation:tvh 1.6s ease-in-out infinite}
 @keyframes tvh{50%{opacity:.45}}
+.tvbtn{white-space:nowrap}
+@media(max-width:560px){.tvbtns{flex-wrap:nowrap;gap:6px}.tvbtn{padding:6px 9px;font-size:clamp(11px,3.4vw,14px);min-height:40px;border-width:2.5px;box-shadow:2px 2px 0 var(--ink)}}
 .tvbtn.off{opacity:.55;text-decoration:line-through}
 @keyframes rvmbob{50%{transform:rotate(-2deg) scale(1.06)}}
 #rvmbox{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgba(43,33,64,.92)}
@@ -696,7 +701,14 @@ function jingle(){
     [523,659,784,988].forEach(f=>tone(f,t0+4.5*beat,.9,'triangle',.06));
   }catch(e){}
 }
-function openEnv(){$('joke').textContent='';$('intro').classList.add('opened');$('intro').scrollTop=0;jingle();$('env').classList.add('open');$('invito').classList.add('show');clearTimeout(goT);goT=setTimeout(goOn,3500);}
+function openEnv(){if($('env').classList.contains('open'))return;if(typeof nmT!=='undefined'&&nmT.length){nmT.forEach(clearTimeout);nmT=[];const w=$('ioesco');if(w)w.classList.remove('show');}$('joke').textContent='';envHearts();$('intro').classList.add('opened');$('intro').scrollTop=0;jingle();$('env').classList.add('open');$('invito').classList.add('show');clearTimeout(goT);goT=setTimeout(goOn,3500);}
+function envHearts(){const e=$('env');if(!e)return;e.querySelectorAll('.eh').forEach(x=>x.remove());
+  const C=['#ff4f8b','#ff8fb8','#e0337a','#ffd166','#c77dff'];
+  for(let i=0;i<16;i++){const h=document.createElement('i');h.className='eh';h.setAttribute('aria-hidden','true');
+    const c=C[i%C.length],sz=14+Math.random()*16;
+    h.style.cssText=`--x:${(Math.random()*2-1)*150}px;--y:${-(130+Math.random()*170)}px;--r:${(Math.random()*2-1)*40}deg;width:${sz}px;height:${sz}px;animation-delay:${(i*0.06+Math.random()*0.15).toFixed(2)}s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='${encodeURIComponent(c)}' d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z'/%3E%3C/svg%3E")`;
+    e.appendChild(h);}
+  setTimeout(()=>e.querySelectorAll('.eh').forEach(x=>x.remove()),3200);}
 let goT=0;function goOn(){if(!$('intro').classList.contains('opened')||$('intro').classList.contains('gone'))return;unlockV();clearTimeout(goT);$('intro').classList.add('gone');window.scrollTo(0,0);tune();}
 $('intro').addEventListener('click',e=>{if($('intro').classList.contains('opened')&&!e.target.closest('button'))goOn();});
 $('open').addEventListener('click',()=>{unlockV();openEnv();});
@@ -706,8 +718,11 @@ const jokes=['Troppo tardi: sei già in lista. 25 posti, uno è tuo.','Maria non
 $('dino').addEventListener('click',()=>{manga(true,['aleDino',['RAWR!!','ROAAAR!!']]);hearts();sfx('special');});
 /* No Maria, io esco: le 3 battute una dietro l'altra */
 let nmT=[];
-function noMaria(fromEnv){nmT.forEach(clearTimeout);nmT=[];
-  const w=$('ioesco'),im=w&&w.querySelector('img'),pic=!!(im&&im.naturalWidth);
+function noMaria(fromEnv,_w){nmT.forEach(clearTimeout);nmT=[];
+  const w=$('ioesco'),im=w&&w.querySelector('img');
+  if(im&&!im.complete&&!_w){let done=false;const go=()=>{if(done)return;done=true;noMaria(fromEnv,1);};im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true});nmT.push(setTimeout(go,1500));return;}
+  const pic=!!(im&&im.naturalWidth);
+  if(!pic&&!fromEnv){document.querySelectorAll('.nmtoast').forEach(x=>x.remove());const t=document.createElement('div');t.className='nmtoast';t.textContent='E no! '+jokes[0];document.body.appendChild(t);setTimeout(()=>t.remove(),3500);return;}
   const fmt=t=>t.replace(/([:.…]) (?=\S)/g,'$1\n').split('\n').map(s=>'<span>'+s.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join('');
   const L=['E no! '+jokes[0],jokes[1],jokes[2]];
   if(pic){w.classList.remove('show');void w.offsetWidth;w.classList.add('show');if(fromEnv)$('joke').textContent='';}
@@ -818,7 +833,7 @@ $('tv').addEventListener('click',()=>chStep(1));
 function setMuted(m){muted=m;$('clipv').muted=m||tvAway;$('mute').textContent=m?'🔇 Audio':'🔊 Audio';$('mute').setAttribute('aria-pressed',m);const sb=$('sndbtn');if(sb){sb.textContent=m?'🔇':'🔊';sb.setAttribute('aria-label',m?'Accendi i suoni':'Spegni i suoni');}
   if(m)song.pause();else if(!rvmOn&&(scr.classList.contains('on')||scr.dataset.ch==='clip'))song.play().catch(()=>{});}
 $('mute').addEventListener('click',()=>{unlockV();setMuted(!muted);});
-$('sigla').addEventListener('click',()=>{unlockV();noSong=!noSong;duck(lastDk);const b=$('sigla');b.textContent=noSong?'🎵 Sigla off':'🎵 Sigla';b.setAttribute('aria-pressed',noSong);b.classList.toggle('off',noSong);});
+$('sigla').addEventListener('click',()=>{unlockV();noSong=!noSong;duck(lastDk);const b=$('sigla');b.setAttribute('aria-pressed',noSong);b.classList.toggle('off',noSong);});
 /* pulsante suoni sempre visibile */
 {const b=document.createElement('button');b.id='sndbtn';b.type='button';b.className='sndbtn';b.textContent='🔊';b.setAttribute('aria-label','Spegni i suoni');b.addEventListener('click',()=>{unlockV();setMuted(!muted);if(!muted)sfx('blip');});document.body.append(b);}
 /* la sigla suona solo quando la TV è sullo schermo */
